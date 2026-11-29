@@ -26,5 +26,5 @@ tectonic main.tex                                   # rồi đổi tên main.pdf
 
 ## Trước khi nộp
 
-- MSSV của Nguyễn Dương Hiếu là `1123035` (đã được Hiếu xác nhận ngày 29/11/2026, dù ngắn hơn các MSSV khác một chữ số).
+- MSSV của Nguyễn Dương Hiếu là `11230535` (Hiếu xác nhận ngày 29/11/2026; các bản trước ghi nhầm `1123035`).
 - Cả nhóm đọc lại phần số liệu và thông tin tác giả.
