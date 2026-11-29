@@ -5,8 +5,8 @@
     "correct": 6448,
     "top1_accuracy": 0.6448,
     "top1_accuracy_percent": 64.48,
-    "mean_per_class_accuracy": 0.6448,
-    "mean_per_class_accuracy_percent": 64.48,
+    "mean_per_class_accuracy": 0.6447999999999997,
+    "mean_per_class_accuracy_percent": 64.47999999999998,
     "classes_with_support": 100
   },
   "category": {

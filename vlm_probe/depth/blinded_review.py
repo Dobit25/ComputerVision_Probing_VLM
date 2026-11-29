@@ -1,10 +1,4 @@
-"""Blinded independent human review sheet export and consensus scoring (P1.2).
-
-Generates outcome-blind CSV annotation sheets (with deterministic shuffling and
-separate answer keys) for the 100 confirmation COCO sources and 200 exploratory
-COCO sources, and computes inter-annotator agreement (Cohen's kappa) plus
-filtered 2x2 assignment metrics on the clean consensus subset.
-"""
+"""Blinded review sheet export and consensus scoring."""
 
 import argparse
 import csv
@@ -276,7 +270,7 @@ def score_confirmation_consensus(sheet_a_path, key_path=None, sheet_b_path=None)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Blinded independent review helper (P1.2).")
+    parser = argparse.ArgumentParser(description="Blinded independent review helper.")
     sub = parser.add_subparsers(dest="action", required=True)
 
     p_exp = sub.add_parser("export", help="Export blinded CSV sheets and separate answer keys.")
@@ -302,4 +296,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

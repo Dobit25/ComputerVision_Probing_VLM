@@ -1,6 +1,4 @@
-"""Pre-registered unseen held-out COCO Set C (T3): disjoint selection, 2-reviewer blind review,
-single-shot evaluation (Holistic vs Native/Padded Half vs Oracle Bbox Geometric Baseline), and offline audit.
-"""
+"""Held-out COCO Set C: disjoint selection, two-reviewer blind review, freeze and single run."""
 from __future__ import annotations
 
 import argparse
@@ -249,7 +247,6 @@ def prepare(cfg):
     }
     possible, counts = natural.candidates(filtered_ann, nc)
 
-    # Precompute dHash on all 578 seen images (Set A + Set B).
     for r in seen_rows:
         p = ROOT / r['image_path']
         if not p.exists():
@@ -258,7 +255,6 @@ def prepare(cfg):
     seen_dhash_orig = np.stack([dhash_from_path(ROOT / r['image_path'], mirror=False) for r in seen_rows])
     seen_dhash_flip = np.stack([dhash_from_path(ROOT / r['image_path'], mirror=True) for r in seen_rows])
 
-    # Pre-fetch top candidates in small waves using ThreadPoolExecutor until 80+80 clean sources collected.
     per_rel = cfg['review_pool_per_relation']
     by_rel = {0: [], 1: []}
     for row in sorted(possible, key=lambda r: r['rank']):
@@ -277,7 +273,6 @@ def prepare(cfg):
     if quotas.get(0, 0) < per_rel or quotas.get(1, 0) < per_rel:
         raise RuntimeError(f'Insufficient clean disjoint Set C candidates: {quotas}')
 
-    # Interleave deterministically for blind reviewers.
     shuffled = list(kept)
     random.Random(cfg['blind_shuffle_seed']).shuffle(shuffled)
 
@@ -419,7 +414,6 @@ def validate_slot(review_path, slot):
         raise ValueError('Slot must be RA or RB.')
     blanks = read_csv_sig(REVIEWS / f'unseen_c_blank_{slot}.csv')
     rows = read_csv_sig(review_path)
-    # Reuse strict per-row validation (allows any non-empty annotator_id != R1; check pair distinctness in adjudicate/freeze).
     info = validate_r2_rows(rows, blanks)
     info['slot'] = slot
     info['sha256'] = sha256(Path(review_path))
@@ -615,13 +609,11 @@ def bbox_geometric_baseline(rows, canvas_size=224):
     for r in rows:
         ba = canvas_box(r['bbox_a'], r['width'], r['height'], canvas_size)
         bb = canvas_box(r['bbox_b'], r['width'], r['height'], canvas_size)
-        # canvas_box returns (x1, y1, x2, y2); mirror horizontally if horizontal_flip
         if r['transform'] == 'horizontal_flip':
             ba = (canvas_size - ba[2], ba[1], canvas_size - ba[0], ba[3])
             bb = (canvas_size - bb[2], bb[1], canvas_size - bb[0], bb[3])
         cx_a = 0.5 * (ba[0] + ba[2])
         cx_b = 0.5 * (bb[0] + bb[2])
-        # target 0 = A left of B (cx_a < cx_b), target 1 = A right of B (cx_a > cx_b)
         cent_pred = 0 if cx_a < cx_b else (1 if cx_a > cx_b else -1)
         centroid_correct.append(cent_pred == int(r['target']))
 
@@ -703,7 +695,6 @@ def run(cfg, smoke=False, run_name=None):
         raise ValueError('Set C review must be frozen before inference starts.')
     engine = Engine(out, base_cfg, manifest)
 
-    # 1. Holistic T2/o0
     trials = [tr for tr in spatial_trials(rows, base_cfg, 'photo')
               if tr['template'] == cfg['holistic_template'] and tr['order'] == cfg['holistic_order']]
     hol_pool = list(dict.fromkeys(c for tr in trials for c in tr['captions']))
@@ -712,7 +703,6 @@ def run(cfg, smoke=False, run_name=None):
     hol_all = engine.scores(hol_feats, engine.texts(hol_pool))
     hol_scores = np.array([[hol_all[tr['image_index'], hol_ix[c]] for c in tr['captions']] for tr in trials], dtype=np.float32)
 
-    # 2. Native & Padded Half-Canvas
     obj_prompts = list(dict.fromkeys(cfg['object_template'].format(object=r[s]) for r in rows for s in ('a', 'b')))
     obj_ix = {p: i for i, p in enumerate(obj_prompts)}
     obj_feats = engine.texts(obj_prompts)

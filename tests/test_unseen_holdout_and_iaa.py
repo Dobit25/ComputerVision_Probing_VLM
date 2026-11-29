@@ -1,4 +1,4 @@
-"""Unit tests for WS2: Set B R2 IAA validation/kappa and Set C unseen holdout gating/selection/audit."""
+"""Tests for Set B agreement analysis and the Set C held-out selection."""
 from __future__ import annotations
 
 import csv
@@ -84,12 +84,12 @@ class IAATests(unittest.TestCase):
 class SetCHoldoutTests(unittest.TestCase):
     def test_disjoint_selection_excludes_seen_ids_hashes_and_dhash_duplicates(self):
         possible = [
-            {'rank': '01', 'source_image_id': 10, 'target': 0},  # seen ID
-            {'rank': '02', 'source_image_id': 11, 'target': 0},  # seen SHA-256
-            {'rank': '03', 'source_image_id': 12, 'target': 0},  # near-dup dHash to seen
-            {'rank': '04', 'source_image_id': 13, 'target': 0},  # valid left
-            {'rank': '05', 'source_image_id': 14, 'target': 1},  # near-dup to 13
-            {'rank': '06', 'source_image_id': 15, 'target': 1},  # valid right
+            {'rank': '01', 'source_image_id': 10, 'target': 0},
+            {'rank': '02', 'source_image_id': 11, 'target': 0},
+            {'rank': '03', 'source_image_id': 12, 'target': 0},
+            {'rank': '04', 'source_image_id': 13, 'target': 0},
+            {'rank': '05', 'source_image_id': 14, 'target': 1},
+            {'rank': '06', 'source_image_id': 15, 'target': 1},
         ]
         sha_map = {11: 'sha_seen', 12: 'sha12', 13: 'sha13', 14: 'sha14', 15: 'sha15'}
         h_seen = np.zeros((8, 8), dtype=bool)
@@ -157,7 +157,6 @@ class SetCHoldoutTests(unittest.TestCase):
                 w = csv.DictWriter(f, fieldnames=set_c.REVIEW_FIELDS)
                 w.writeheader()
                 w.writerows([_fill_row(blanks[0], 'quan', True), _fill_row(blanks[1], 'quan', True)])
-            # RB disagrees on 002
             with rb_path.open('w', encoding='utf-8', newline='') as f:
                 w = csv.DictWriter(f, fieldnames=set_c.REVIEW_FIELDS)
                 w.writeheader()
@@ -166,7 +165,6 @@ class SetCHoldoutTests(unittest.TestCase):
             with mock.patch.object(set_c, 'ROOT', root), \
                  mock.patch.object(set_c, 'REVIEWS', rev_dir), \
                  mock.patch.object(set_c, 'CONFIG', cfg_path):
-                # Same annotator rejected
                 with rb_path.open('w', encoding='utf-8', newline='') as f:
                     w = csv.DictWriter(f, fieldnames=set_c.REVIEW_FIELDS)
                     w.writeheader()
@@ -174,7 +172,6 @@ class SetCHoldoutTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     set_c.adjudicate(ra_path, rb_path)
 
-                # Restore distinct annotator
                 with rb_path.open('w', encoding='utf-8', newline='') as f:
                     w = csv.DictWriter(f, fieldnames=set_c.REVIEW_FIELDS)
                     w.writeheader()
@@ -182,11 +179,9 @@ class SetCHoldoutTests(unittest.TestCase):
                 summary = set_c.adjudicate(ra_path, rb_path)
                 self.assertEqual(summary['disagreements'], 1)
 
-                # Run refuses before freeze
                 with self.assertRaises(FileNotFoundError):
                     set_c.run(cfg)
 
-                # Fill adjudication and freeze
                 adj_blank = set_c.read_csv_sig(rev_dir / 'adjudication_blank.csv')
                 adj_blank[0]['adjudicator_id'] = 'tung'
                 adj_blank[0]['final_accept'] = 'yes'
@@ -199,7 +194,6 @@ class SetCHoldoutTests(unittest.TestCase):
                 record = set_c.freeze(ra_path, rb_path, adj_path, cfg)
                 self.assertEqual(record['n_selected'], 2)
 
-                # Test offline metric computation & geometric baseline directly
                 from vlm_probe.depth import natural
                 rows = natural.make_images(read_json(rev_dir / 'selected.json'))
                 hol = np.array([[0.3, 0.2, 0.1, 0.1], [0.2, 0.3, 0.1, 0.1], [0.2, 0.3, 0.1, 0.1], [0.3, 0.2, 0.1, 0.1]], dtype=np.float32)
@@ -210,7 +204,6 @@ class SetCHoldoutTests(unittest.TestCase):
                 self.assertAlmostEqual(metrics['bbox_geometric_baseline']['bbox_centroid_2way_accuracy_percent'], 100.0)
                 self.assertAlmostEqual(metrics['bbox_geometric_baseline']['ideal_half_canvas_2way_accuracy_percent'], 100.0)
 
-                # Test offline audit recomputation from scores.npz
                 run_dir = root / 'results' / 'full_set_c_test'
                 run_dir.mkdir(parents=True)
                 write_json(run_dir / 'study_config.json', cfg)

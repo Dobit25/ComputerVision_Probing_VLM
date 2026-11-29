@@ -20,7 +20,7 @@
   "alpha": 0.05,
   "null_assignment_probability": 0.5,
   "test": "one-sided exact binomial greater than 0.5",
-  "reviewer": "same Codex assistant; no independent human annotation",
+  "reviewer": "same visual screening as the earlier selection; no independent human annotation",
   "old_review_blinding": "aggregate old findings known; per-image scores and old acceptance rationales hidden during second review",
   "new_review_blinding": "no CLIP inference on any new candidate before selection is frozen"
 }

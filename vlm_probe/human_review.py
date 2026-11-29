@@ -19,7 +19,6 @@ PACKAGE = ROOT / 'data/human_review_v2'
 
 def export():
     META.mkdir(parents=True, exist_ok=True); PACKAGE.mkdir(parents=True, exist_ok=True)
-    # Private key stays local; only blank sheets are committed.
     export_blinded_sheets(output_dir=PACKAGE / 'coordinator_private')
     key = read_json(PACKAGE / 'coordinator_private/answer_key_confirmation_100.json')
     selected = {r['source_image_id']: r for r in read_json(ROOT / 'results/natural_confirmation_selection_v1/selected.json')}
@@ -60,14 +59,13 @@ def export():
     write_json(PACKAGE / 'sources_and_licenses.json', licenses)
     (PACKAGE / 'index.html').write_text('<!doctype html><html lang="vi"><meta charset="utf-8">'
         '<title>Review 100 ảnh</title><style>body{font:16px Arial;margin:24px}section{border-bottom:1px solid #bbb;padding:12px}img{vertical-align:top;max-width:60%}</style>'
-        '<h1>Rà soát nhãn — 100 nguồn ảnh đã cố định</h1><p>Không có scores hoặc quyết định AI. Đọc HUONG_DAN.md trước khi chấm.</p>'
+        '<h1>Rà soát nhãn - 100 nguồn ảnh đã cố định</h1><p>Không kèm điểm số của mô hình hay kết quả rà soát trước đó.</p>'
         + ''.join(sections) + '</html>', encoding='utf-8')
     for name in ['confirmation_100_blank.csv', 'vietnamese_100_blank.csv']:
         (PACKAGE / name).write_bytes((META / name).read_bytes())
     guide = ROOT / 'docs/human_review_assignment_v2.md'
     if guide.exists(): (PACKAGE / 'HUONG_DAN.md').write_bytes(guide.read_bytes())
     archive = PACKAGE / 'reviewer_package.zip'
-    # The private key and filled decisions are excluded from the reviewer archive.
     with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
         for p in sorted(PACKAGE.rglob('*')):
             rel = p.relative_to(PACKAGE)
@@ -78,7 +76,7 @@ def export():
                 z.write(p, p.relative_to(PACKAGE).as_posix())
     write_json(META / 'package_manifest.json', {'reviewer_zip_local_path': archive.relative_to(ROOT).as_posix(),
         'sha256': sha256(archive), 'html_sha256': sha256(PACKAGE / 'index.html'),
-        'contains': '100 annotated source previews, 100 actual center crops, blank sheets, instructions, licenses; no scores or AI review decisions',
+        'contains': '100 annotated source previews, 100 actual center crops, blank sheets, instructions, licenses; no model scores or earlier review decisions',
         'human_review_completed': False})
     print(archive, flush=True)
 

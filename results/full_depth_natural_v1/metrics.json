@@ -39,7 +39,7 @@
         37,
         17
       ],
-      "mean_signed_margin": -0.007258328944444657
+      "mean_signed_margin": -0.0072583270445466044
     },
     "t0_o0_original": {
       "n": 200,
@@ -80,7 +80,7 @@
         18,
         8
       ],
-      "mean_signed_margin": -0.007329496890306473
+      "mean_signed_margin": -0.007329492643475532
     },
     "t0_o0_horizontal_flip": {
       "n": 200,
@@ -121,7 +121,7 @@
         19,
         9
       ],
-      "mean_signed_margin": -0.00718716099858284
+      "mean_signed_margin": -0.007187161445617676
     },
     "t0_o1_all": {
       "n": 400,
@@ -162,7 +162,7 @@
         22,
         50
       ],
-      "mean_signed_margin": -0.007326030805706978
+      "mean_signed_margin": -0.00732601922005415
     },
     "t0_o1_original": {
       "n": 200,
@@ -203,7 +203,7 @@
         12,
         25
       ],
-      "mean_signed_margin": -0.0074299792945384975
+      "mean_signed_margin": -0.007429962232708931
     },
     "t0_o1_horizontal_flip": {
       "n": 200,
@@ -244,7 +244,7 @@
         10,
         25
       ],
-      "mean_signed_margin": -0.007222082316875458
+      "mean_signed_margin": -0.0072220762073993685
     },
     "t1_o0_all": {
       "n": 400,
@@ -285,7 +285,7 @@
         15,
         18
       ],
-      "mean_signed_margin": -0.008318812474608422
+      "mean_signed_margin": -0.008318810760974883
     },
     "t1_o0_original": {
       "n": 200,
@@ -326,7 +326,7 @@
         9,
         9
       ],
-      "mean_signed_margin": -0.008454069644212723
+      "mean_signed_margin": -0.0084540643543005
     },
     "t1_o0_horizontal_flip": {
       "n": 200,
@@ -367,7 +367,7 @@
         6,
         9
       ],
-      "mean_signed_margin": -0.00818355530500412
+      "mean_signed_margin": -0.008183557167649269
     },
     "t1_o1_all": {
       "n": 400,
@@ -408,7 +408,7 @@
         15,
         16
       ],
-      "mean_signed_margin": -0.00822037547826767
+      "mean_signed_margin": -0.008220356404781342
     },
     "t1_o1_original": {
       "n": 200,
@@ -449,7 +449,7 @@
         6,
         9
       ],
-      "mean_signed_margin": -0.008273588791489601
+      "mean_signed_margin": -0.008273566588759423
     },
     "t1_o1_horizontal_flip": {
       "n": 200,
@@ -490,7 +490,7 @@
         9,
         7
       ],
-      "mean_signed_margin": -0.008167162165045738
+      "mean_signed_margin": -0.008167146220803261
     },
     "t2_o0_all": {
       "n": 400,
@@ -531,7 +531,7 @@
         102,
         24
       ],
-      "mean_signed_margin": -0.005609133802354335
+      "mean_signed_margin": -0.005609141997992993
     },
     "t2_o0_original": {
       "n": 200,
@@ -572,7 +572,7 @@
         50,
         11
       ],
-      "mean_signed_margin": -0.005667727440595627
+      "mean_signed_margin": -0.005667741149663925
     },
     "t2_o0_horizontal_flip": {
       "n": 200,
@@ -613,7 +613,7 @@
         52,
         13
       ],
-      "mean_signed_margin": -0.005550540164113045
+      "mean_signed_margin": -0.00555054284632206
     },
     "t2_o1_all": {
       "n": 400,
@@ -654,7 +654,7 @@
         25,
         95
       ],
-      "mean_signed_margin": -0.005522840917110443
+      "mean_signed_margin": -0.005522841736674309
     },
     "t2_o1_original": {
       "n": 200,
@@ -695,7 +695,7 @@
         12,
         46
       ],
-      "mean_signed_margin": -0.005741401389241218
+      "mean_signed_margin": -0.005741403549909592
     },
     "t2_o1_horizontal_flip": {
       "n": 200,
@@ -736,7 +736,7 @@
         13,
         49
       ],
-      "mean_signed_margin": -0.0053042804449796675
+      "mean_signed_margin": -0.005304279923439026
     }
   },
   "equivalent_orders": {

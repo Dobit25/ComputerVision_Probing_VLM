@@ -7,7 +7,7 @@
   "mean_per_class_accuracy": 0.42446808510638295,
   "mean_per_class_accuracy_percent": 42.4468085106383,
   "classes_with_support": 47,
-  "evaluation_seconds": 18.604985099998885,
-  "images_per_second": 101.04818627347962,
+  "evaluation_seconds": 46.79100120009389,
+  "images_per_second": 40.17866580713874,
   "peak_cuda_memory_allocated_bytes": 760759808
 }

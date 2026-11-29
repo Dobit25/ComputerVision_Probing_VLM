@@ -37,7 +37,6 @@ class FinalDiagnosticsTests(unittest.TestCase):
                 rows.append(negation_row(f'n/{g}', 'present', template, 0))
                 rows.append(negation_row(f'n/{g}', 'absent', template, 0 if g == 0 else 1))
         neg, _ = fd.negation_metrics(rows)
-        # 8 present rows all answered affirmative, plus 2 absent rows of group 0: 10 / 16.
         self.assertAlmostEqual(neg['all']['affirmative_prediction_rate']['percent'], 62.5)
         self.assertEqual(neg['all']['confusion_true_x_pred']['absent'], {'pred_present': 2, 'pred_absent': 6})
         self.assertEqual(neg['four_trial_consistency']['all_correct'], 3)

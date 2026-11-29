@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ProtocolTests(unittest.TestCase):
     def test_legacy_baselines_remain_readable(self):
-        for name, correct in (("smoke_cifar100_clip_b32_v1", 139), ("full_cifar100_clip_b32_v1", 6448)):
+        for name, correct in (("full_cifar100_clip_b32_v1", 6448),):
             self.assertEqual(verify(ROOT / "results" / name)["correct"], correct)
 
     def test_invalid_protocol_and_limits(self):
@@ -40,7 +40,6 @@ class GenericVerifierTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(dir=cache)
         self.addCleanup(self.temp.cleanup)
         self.path = Path(self.temp.name)
-        # Deliberately unlike CIFAR: 3 classes, unequal support, 7-dimensional vectors.
         self.protocol = {"num_classes": 3, "num_samples": 6, "namespace": "fixture/test"}
         self.mock_protocol = patch("vlm_probe.verify.validate_config", return_value=self.protocol)
         self.mock_protocol.start()

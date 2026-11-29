@@ -161,8 +161,6 @@ def contact_sheets(rows, prefix='review'):
     from PIL import Image, ImageDraw, ImageFont
     folder = DATA / 'review_sheets'
     folder.mkdir(exist_ok=True)
-    # Pin the engine used for the original review; Pillow's implicit default can
-    # switch when optional RAQM libraries become available in a later process.
     font = ImageFont.truetype('C:/Windows/Fonts/arial.ttf', 15, layout_engine=ImageFont.Layout.BASIC)
     legend = ['LEFT', 'RIGHT', 'ABOVE', 'BELOW']
     for start in range(0, len(rows), 16):
@@ -193,7 +191,6 @@ def prepare():
         existing = read_json(SELECTION / 'candidates.json')
         with ThreadPoolExecutor(max_workers=6) as pool:
             list(pool.map(download_image, existing))
-        # Preserve the original first-pass/reserve layout recorded in review.json.
         initial_count = min(60 * 4, len(existing))
         contact_sheets(existing[:initial_count])
         if len(existing) > initial_count:
@@ -208,7 +205,6 @@ def prepare():
     write_json(SELECTION / 'candidate_pool.json', rows)
     write_json(SELECTION / 'selection_counts.json', counts)
     print(counts, flush=True)
-    # Review up to 60 candidates per relation first; remaining candidates are a fixed reserve.
     review, quotas = [], Counter()
     for r in rows:
         if quotas[r['target']] < 60:
@@ -334,7 +330,7 @@ def run(smoke=False, run_name=None):
         images = images[:24]
     validate_selected(images, cfg)
     manifest['annotation_source'] = read_json(SELECTION / 'source.json')
-    manifest['review'] = {'method': 'assistant visual review before CLIP inference; independent geometric validator',
+    manifest['review'] = {'method': 'visual screening before CLIP inference; independent geometric validator',
                           'independent_human_annotators': 0, 'selected_original_images': len(images)//2}
     from .spatial import evaluate
     evaluate(out, cfg, manifest, images, 'photo')

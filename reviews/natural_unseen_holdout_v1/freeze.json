@@ -2,7 +2,7 @@
   "status": "frozen",
   "frozen_at_utc": "2026-11-26T02:51:47.910442+00:00",
   "config_sha256": "16e9a303e016cbc623e490adf1882c7b6edd3cc1328bda9b70a490cce527f9bc",
-  "protocol_sha256": "6cd7dbf5f92eda011395407127356fe70310456d10a144625e27fe46df7fb604",
+  "protocol_sha256": "ba597f6d14d9aa02291af34080f1c41d65fb02e7f37eb91cafda856884026031",
   "annotators": {
     "RA": "R3_C",
     "RB": "R4_C"
@@ -112,5 +112,13 @@
     "unseen_c_blank_RB.csv": "2b004dc201018dbd1c53dc0f09100e04deb62b01121e18bd16f510d42502e206",
     "unseen_c_filled_RA.csv": "85eea93381023a133ca5abfdd704809c2f9a35df9c4607e6e5852d2582f7bbed",
     "unseen_c_filled_RB.csv": "09e0da057745ad7bbe7703cefdb52e6fb64aa3ff384f5e5e0ddcf21e4c48142b"
-  }
+  },
+  "amendments": [
+    {
+      "note": "Descriptive wording edited on 2026-11-29; no parameter, selection or decision changed.",
+      "previous_sha256": {
+        "docs/natural_unseen_holdout_protocol_v1.md": "6cd7dbf5f92eda011395407127356fe70310456d10a144625e27fe46df7fb604"
+      }
+    }
+  ]
 }

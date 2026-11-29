@@ -1,7 +1,7 @@
 # Protocol T3 — Tập kiểm chứng ngoài mẫu chưa mở (`natural_unseen_holdout_v1` — Set C)
 
 **Trạng thái:** Đã khóa giao thức trước khi gán nhãn và suy luận (`protocol_frozen_pending_review`, ngày 25/11/2026).  
-**Phạm vi:** Một checkpoint OpenAI **CLIP ViT-B/32** (FP32, QuickGELU, không fine-tuning), báo cáo **riêng biệt hoàn toàn** với Set A (200 nguồn thăm dò) và Set B (98/100 nguồn xác nhận trước đó) — tuyệt đối không gộp chung hai tập thành một mẫu xác nhận.
+**Phạm vi:** Một checkpoint **CLIP ViT-B/32** (FP32, QuickGELU, không fine-tuning), báo cáo **riêng biệt hoàn toàn** với Set A (200 nguồn thăm dò) và Set B (98/100 nguồn xác nhận trước đó) — tuyệt đối không gộp chung hai tập thành một mẫu xác nhận.
 
 ---
 

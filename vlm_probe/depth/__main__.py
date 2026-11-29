@@ -3,7 +3,7 @@ import argparse
 
 def main():
     parser = argparse.ArgumentParser(description='Controlled probing follow-up, frozen CLIP.')
-    parser.add_argument('stage', choices=['historical', 'spatial', 'category', 'natural-prepare', 'natural', 'audit', 'report'])
+    parser.add_argument('stage', choices=['historical', 'spatial', 'category', 'natural-prepare', 'natural', 'audit'])
     parser.add_argument('--smoke', action='store_true')
     parser.add_argument('--run')
     parser.add_argument('--run-name', help='New output directory name under results; existing runs are never overwritten.')
@@ -26,9 +26,6 @@ def main():
     elif args.stage == 'audit':
         from .audit import audit
         audit(args.run)
-    elif args.stage == 'report':
-        from .report import run
-        run()
 
 
 if __name__ == '__main__':

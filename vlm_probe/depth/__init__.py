@@ -1,1 +1,1 @@
-"""Controlled follow-up probes for frozen OpenAI CLIP ViT-B/32."""
+"""Controlled follow-up probes for a frozen CLIP ViT-B/32."""

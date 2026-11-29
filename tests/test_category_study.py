@@ -40,7 +40,6 @@ class CategoryStudyTests(unittest.TestCase):
 
     def test_paired_counts_and_error_destinations(self):
         classes = [{'class_name': f'c{i}', 'coarse_id': i // 2, 'coarse_name': f'g{i // 2}'} for i in range(4)]
-        # One fix, one regression, one both-correct, one both-wrong.
         y, b, c = [0, 0, 1, 2], [1, 0, 1, 3], [0, 2, 1, 3]
         metrics, rows, groups, _ = summarize(y, b, c, classes, draws=100, seed=0)
         self.assertEqual(metrics['paired']['wrong_to_correct'], 1)

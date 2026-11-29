@@ -1,4 +1,4 @@
-"""CLI entry point for P3 Prompt Sensitivity & Ensembling study."""
+"""Command line entry point for the prompt study."""
 
 import argparse
 import json
@@ -8,7 +8,7 @@ from .runner import run_dataset_prompt_study, run_probing_prompt_study
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Prompt sensitivity & ensembling suite (P3.1-P3.4).")
+    parser = argparse.ArgumentParser(description="Prompt sensitivity & ensembling suite.")
     sub = parser.add_subparsers(dest="action", required=True)
 
     p_off = sub.add_parser(
@@ -48,4 +48,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

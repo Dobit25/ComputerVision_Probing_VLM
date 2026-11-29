@@ -1,9 +1,8 @@
-"""Curated Vietnamese lexicon for CIFAR-100 and synthetic probing tasks (P4.1)."""
+"""Vietnamese lexicon for CIFAR-100 and the synthetic probing tasks."""
 
 from collections import OrderedDict
 import unicodedata
 
-# Complete 100-class mapping aligned 1-to-1 with CIFAR-100 dataset_name keys
 CIFAR100_VI_LEXICON = OrderedDict([
     ("apple", "quả táo"),
     ("aquarium_fish", "cá cảnh"),
@@ -269,4 +268,3 @@ def build_probing_multilingual_captions(sample_row):
         ("vi_no_diacritics", vi_nodia_caps),
         ("vi_en_bilingual", bilingual_caps),
     ])
-

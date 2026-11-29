@@ -23,5 +23,16 @@
     "annotation_license": "CC BY 4.0",
     "image_licenses": "per image metadata; original photos not redistributed in Git"
   },
-  "new_candidate_sha256": "7aa44322303fdeca33234cc778f97d73e74b270c606cdf88bcd7ea3ca52ed476"
+  "new_candidate_sha256": "7aa44322303fdeca33234cc778f97d73e74b270c606cdf88bcd7ea3ca52ed476",
+  "amendments": [
+    {
+      "note": "Descriptive wording edited on 2026-11-29; no parameter, selection or decision changed. Hashes above are the values at selection time.",
+      "current_sha256": {
+        "configs/natural_confirmation_v1.json": "0b4e74878e83bb7be65075c0a00d1727cba43074061f8def4ae9b41523d5cdd1",
+        "docs/natural_confirmation_protocol.md": "01513eb4658bc702a0396cea4861c67f1cd1bf57b0ac9f2b86cb9845e0606a90",
+        "configs/probing_depth_v1.json": "43a0fd7934749e8346b7ea7111ed44a3a5a6dc4e5c56de0cd89ffe657cb726d9",
+        "docs/probing_depth_protocol.md": "792c50827009187ec665717c136deebb27b856814c7b5f425eba020513f54365"
+      }
+    }
+  ]
 }

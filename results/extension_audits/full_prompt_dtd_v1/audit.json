@@ -1,0 +1,19 @@
+{
+  "run": "results/full_prompt_dtd_v1",
+  "artifact_integrity_verified": true,
+  "manifest_sha256": "4f7651d797d71782bf5541931f6452fbfa702671b370b669941e4ff37f64370a",
+  "metrics_recomputed": true,
+  "n": 1880,
+  "baseline_predictions_identical": true,
+  "baseline_target_cosine_max_abs_difference": 1.7881393432617188e-07,
+  "text_embedding_ensemble_construction_recomputed": true,
+  "limitation": null,
+  "legacy_config_protocol_note": null,
+  "derived_sha256": {
+    "classes.json": "defd819ed9f1d388a61e719eaea51aa885ac66446bcde2b36facf05f53b5a390",
+    "diagnostics.json": "ab51cd50f8bc7f416f4618a8d7671257c6a5aa393859bfe6f98744c542e4f691",
+    "per_class.csv": "263ad126e08cdcb3cfbc0c386cd69d491d46b82b6de741b0f754c87d3f7153bd",
+    "predictions.csv": "5629e0f261afd2a6eb99b68e47e89e3e0808f86065fa32285cc3196d58a9035e",
+    "samples.json": "84ef03131553fa9f5a74a081d87450dd254f704602bd16653eb1208cccce183c"
+  }
+}

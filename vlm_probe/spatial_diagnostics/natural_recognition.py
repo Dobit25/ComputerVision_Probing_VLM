@@ -1,15 +1,4 @@
-"""T1 (1118.md): two-object recognition control on the reviewed COCO confirmation crops.
-
-Stages are kept separate so that no CLIP score exists before foils are frozen:
-
-    prepare   rank score-blind foil candidates, write a review round (blank CSV + canvas images)
-    validate  check a filled review CSV against the round it answers (schema, IDs, logic)
-    freeze    freeze all filled rounds once every source/role is resolved
-    run       CLIP inference (requires config status 'frozen' and a frozen review)
-    audit     recompute trials, predictions and metrics from saved scores (no pixels/model)
-
-See docs/natural_recognition_protocol_v1.md.
-"""
+"""Two-object recognition control on the reviewed COCO Set B crops."""
 from __future__ import annotations
 
 import argparse
@@ -56,13 +45,8 @@ def _rank(seed, source_id, role, name):
     return hashlib.sha256(f'{seed}/{source_id}/{role}/{name}'.encode()).hexdigest()
 
 
-# ---------------------------------------------------------------- foils (score-blind)
-
 def foil_candidates(source, role, categories, present, cfg):
-    """Ranked foil candidates for one source/role; never uses model outputs.
-
-    categories: [{'name', 'supercategory'}]; present: category names annotated in the image.
-    """
+    """Ranked foil candidates for one source/role; never uses model outputs."""
     replaced = source['category_a'] if role == 'replace_a' else source['category_b']
     supercat = {c['name']: c['supercategory'] for c in categories}
     if replaced not in supercat:
@@ -90,8 +74,6 @@ def review_row(source, role, version, candidate, canvas_hash):
             'foil_tier': str(candidate['tier']), 'candidate_version': str(version),
             **{k: '' for k in FILLED_FIELDS}}
 
-
-# ---------------------------------------------------------------- review validation and resolution
 
 def validate_review(filled, presented, reviewer_id=None):
     """Return a list of problems (empty if valid). `presented` is the blank round as written."""
@@ -178,8 +160,6 @@ def analysed_sources(final, cohort_ids):
     return keep, excluded
 
 
-# ---------------------------------------------------------------- trials and metrics
-
 def make_trials(images, foils, cfg):
     """images: natural.make_images rows; foils: {(source_id str, role): foil name}."""
     trials = []
@@ -193,7 +173,6 @@ def make_trials(images, foils, cfg):
             if true == false:
                 raise ValueError('Foil caption equals true caption.')
             sample_id = f"{im['image_id']}/{role}"
-            # Displayed order is balanced by a fixed hash; scoring is order-independent.
             true_first = int(hashlib.sha256(f"{cfg['selection_seed']}/{sample_id}".encode()).hexdigest(), 16) % 2 == 0
             trials.append({'sample_id': sample_id, 'image_index': i, 'image_id': im['image_id'],
                            'group_id': im['group_id'], 'source_image_id': im['source_image_id'],
@@ -264,8 +243,6 @@ def summarize(trials, scores, relation_correct, cfg):
               for k, g, b, r in zip(image_ids, image_groups, both, rel)]
     return m, predictions, images
 
-
-# ---------------------------------------------------------------- data helpers (need COCO files)
 
 def cohort(cfg):
     accepted = {int(r['source_image_id']) for r in csv_rows(ROOT / cfg['cohort_membership']) if r['accepted'] == 'True'}
@@ -459,8 +436,6 @@ def study_rows(cfg, record, smoke):
     return make_images(sources)
 
 
-# ---------------------------------------------------------------- inference and audit
-
 def run(cfg, smoke=False, run_name=None):
     if cfg['status'] != 'frozen':
         raise RuntimeError('Config is not frozen by the team; inference refused (see protocol §7).')
@@ -486,10 +461,8 @@ def run(cfg, smoke=False, run_name=None):
     if record['frozen_at_utc'] >= manifest['started_at_utc']:
         raise ValueError('Review must be frozen before inference starts.')
     engine = Engine(out, read_json(ROOT / cfg['base_config']), manifest)
-    # Identical cache identity to full_natural_confirmation_v1 -> identical image features.
     identity = {'images': [{k: r.get(k) for k in ['image_id', 'image_sha256', 'transform']} for r in all_images]}
     features = engine.images(ImageFiles(all_images, engine.adapter.preprocess), identity)
-    # Parity: rebuild frozen holistic T2/o0 scores from these features.
     ref_trials = read_json(ref / 'trials.json')
     with np.load(ref / 'scores.npz', allow_pickle=False) as z:
         ref_scores = z['scores']

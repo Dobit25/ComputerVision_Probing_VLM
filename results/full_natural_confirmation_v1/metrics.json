@@ -14,7 +14,7 @@
     "binomial_p_greater_0_5": 0.3821767172013334,
     "two_way_accuracy_percent": 51.0,
     "both_images_correct_percent": 3.0,
-    "mean_gap": 5.940422415733338e-05,
+    "mean_gap": 5.94078004360199e-05,
     "exact_ties": 0,
     "near_ties": 1
   },
@@ -33,7 +33,7 @@
     "binomial_p_greater_0_5": 0.24205920680364576,
     "two_way_accuracy_percent": 51.5,
     "both_images_correct_percent": 4.0,
-    "mean_gap": 0.0001639266312122345,
+    "mean_gap": 0.00016391143202781677,
     "exact_ties": 0,
     "near_ties": 0
   },
@@ -52,7 +52,7 @@
     "binomial_p_greater_0_5": 0.18410080866334813,
     "two_way_accuracy_percent": 49.0,
     "both_images_correct_percent": 2.0,
-    "mean_gap": 7.626816630363465e-05,
+    "mean_gap": 7.626429200172425e-05,
     "exact_ties": 0,
     "near_ties": 0
   },
@@ -71,7 +71,7 @@
     "binomial_p_greater_0_5": 0.24205920680364576,
     "two_way_accuracy_percent": 48.5,
     "both_images_correct_percent": 1.0,
-    "mean_gap": 8.416473865509033e-05,
+    "mean_gap": 8.41689109802246e-05,
     "exact_ties": 0,
     "near_ties": 0
   },
@@ -90,7 +90,7 @@
     "binomial_p_greater_0_5": 0.308649706794626,
     "two_way_accuracy_percent": 51.5,
     "both_images_correct_percent": 4.0,
-    "mean_gap": 1.6671419143676757e-05,
+    "mean_gap": 1.668021082878113e-05,
     "exact_ties": 0,
     "near_ties": 0
   },
@@ -109,7 +109,7 @@
     "binomial_p_greater_0_5": 0.5397946186935894,
     "two_way_accuracy_percent": 50.5,
     "both_images_correct_percent": 3.0,
-    "mean_gap": 0.00021033331751823425,
+    "mean_gap": 0.00021033555269241332,
     "exact_ties": 0,
     "near_ties": 0
   }

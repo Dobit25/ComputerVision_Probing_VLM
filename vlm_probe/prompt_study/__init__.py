@@ -1,4 +1,4 @@
-"""Prompt sensitivity and multi-prompt ensembling suite (P3.1-P3.4)."""
+"""Prompt sensitivity and multi-prompt ensembling."""
 
 from .design import build_dataset_templates, build_counting_prompts, build_negation_prompts
 from .metrics import (
@@ -19,4 +19,3 @@ __all__ = [
     "summarize_template_suite",
     "analyze_saved_probing_ensembles",
 ]
-

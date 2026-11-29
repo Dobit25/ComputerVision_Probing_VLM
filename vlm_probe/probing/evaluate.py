@@ -164,7 +164,7 @@ def evaluate(root, output, config, manifest, smoke):
             rows = [s for s in samples if s["task"] == task]
             if task == "fine_grained":
                 captions = [f"a photo of a {name.replace('_', ' ')}." for name in bundle.classes]
-                text = normalize(adapter.encode_texts(captions))  # Same all-100 text batch as historical baseline.
+                text = normalize(adapter.encode_texts(captions))
             else:
                 captions = list(dict.fromkeys(c for row in rows for c in row["captions"] + row.get("control_captions", [])))
                 text = torch.cat([normalize(adapter.encode_texts(captions[i:i + config["text_batch_size"]]))

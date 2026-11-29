@@ -1,20 +1,4 @@
-"""Offline multi-prompt sensitivity & ensembling diagnostics on frozen runs (P3.3-P3.4).
-
-Computes exact prompt sensitivity (Best, Worst, Mean +/- SD, Spread) and
-Logit / Probability Average Ensembles directly from the frozen score artifacts:
-  1. Negation (`results/full_probing_clip_b32_v1/predictions.jsonl`):
-     `with_without` vs `contains_does_not` vs Ensembles across 720 scenes,
-     including present/absent polarity breakdown and group consistency!
-  2. Synthetic Spatial (`results/full_depth_spatial_v1/scores.npz`):
-     `T0`, `T1`, `T2` (forward `o0`, reversed `o1`, and 6-template ensemble)
-     across 1,440 synthetic images (4-way and 2x2 pair assignment).
-  3. Natural Spatial Exploratory (`results/full_depth_natural_v1/scores.npz`) &
-     Natural Confirmation (`results/full_natural_confirmation_v1/scores.npz`):
-     `T0`, `T1`, `T2` and Ensembles on 4-way and 2x2 horizontal assignment.
-  4. CIFAR-100 Category Prompts (`results/full_depth_category_v1/scores.npz`):
-     Sensitivity and ensembling across `baseline`, `category`, `neutral`, and
-     the 5 deranged category prompts (`shuffle_101..105`).
-"""
+"""Offline prompt sensitivity and ensembling diagnostics on saved runs."""
 
 from collections import defaultdict
 import json
@@ -33,7 +17,7 @@ from .metrics import (
 
 
 def analyze_negation_ensemble():
-    """Evaluate prompt sensitivity and ensembling on the 720 unique negation scenes (P3.4)."""
+    """Evaluate prompt sensitivity and ensembling on the 720 unique negation scenes."""
     run_dir = ROOT / "results/full_probing_clip_b32_v1"
     rows = [
         json.loads(line)
@@ -43,7 +27,6 @@ def analyze_negation_ensemble():
     by_scene = defaultdict(dict)
     meta_by_scene = {}
     for r in rows:
-        # sample_id format: negation/{pair_index}/{layout}/{present}/{template}
         scene_key = "/".join(r["sample_id"].split("/")[:-1])
         template = r["condition"]
         by_scene[scene_key][template] = r["scores"]
@@ -74,7 +57,6 @@ def analyze_negation_ensemble():
         bootstrap_seed=1402,
     )
 
-    # Compute present/absent breakdown and group consistency (all scenes in group correct)
     all_matrices = {
         **scores_dict,
         "logit_average_ensemble": logit_average_ensemble(list(scores_dict.values())),
@@ -105,7 +87,7 @@ def analyze_negation_ensemble():
 
 
 def analyze_spatial_run_ensemble(run_dir):
-    """Evaluate T0, T1, T2 sensitivity and ensembling on a spatial or confirmation run (P3.4)."""
+    """Evaluate T0, T1, T2 sensitivity and ensembling on a spatial or confirmation run."""
     run_path = Path(run_dir)
     trials = read_json(run_path / "trials.json")
     with np.load(run_path / "scores.npz", allow_pickle=False) as archive:
@@ -156,7 +138,6 @@ def analyze_spatial_run_ensemble(run_dir):
         bootstrap_seed=1402,
     )
 
-    # Also evaluate 2x2 horizontal pair assignment under T0, T1, T2 and their logit/prob ensembles
     horiz_pairs = defaultdict(list)
     for i in im_indices:
         meta = image_meta[i]
@@ -237,7 +218,7 @@ def analyze_category_prompt_suite():
 
 
 def analyze_saved_probing_ensembles(output_path=None):
-    """Run all offline P3 sensitivity and ensembling analyses on frozen repository artifacts."""
+    """Run all offline sensitivity and ensembling analyses on frozen repository artifacts."""
     results = {
         "negation_probing_v1": analyze_negation_ensemble(),
         "synthetic_spatial_depth_v1": analyze_spatial_run_ensemble(ROOT / "results/full_depth_spatial_v1"),
@@ -248,4 +229,3 @@ def analyze_saved_probing_ensembles(output_path=None):
     if output_path is not None:
         write_json(Path(output_path), results)
     return results
-

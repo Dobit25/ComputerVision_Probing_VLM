@@ -41,10 +41,10 @@ class FoilTests(unittest.TestCase):
     def test_foils_exclude_targets_present_and_contested_and_prefer_supercategory(self):
         c = cfg()
         a = nr.foil_candidates(SRC, 'replace_a', CATS, {'cat'}, c)
-        self.assertEqual({x['name'] for x in a}, {'horse', 'sheep'})  # dog: same supercategory, cat present
+        self.assertEqual({x['name'] for x in a}, {'horse', 'sheep'})
         self.assertEqual({x['tier'] for x in a}, {1})
         b = nr.foil_candidates(SRC, 'replace_b', CATS, set(), c)
-        self.assertEqual({x['name'] for x in b}, {'bed', 'dining table'})  # couch contested with chair
+        self.assertEqual({x['name'] for x in b}, {'bed', 'dining table'})
 
     def test_single_class_supercategory_falls_back_to_tier_2(self):
         src = dict(SRC, category_a='person')
@@ -127,8 +127,8 @@ class MetricTests(unittest.TestCase):
 
     def test_summary_counts_ties_as_wrong_and_crosstab(self):
         s = np.array([[.3, .2]] * 8)
-        s[1] = [.25, .25]   # exact tie on source 1 original replace_b
-        s[7] = [.1, .2]     # source 2 flip replace_b wrong
+        s[1] = [.25, .25]
+        s[7] = [.1, .2]
         rel = {im['image_id']: im['variant'] == 'original' for im in self.images}
         m, preds, images = nr.summarize(self.trials, s, rel, self.c)
         self.assertEqual((m['primary']['correct'], m['primary']['n']), (6, 8))

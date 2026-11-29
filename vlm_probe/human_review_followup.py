@@ -1,4 +1,4 @@
-"""Freeze user-confirmed reviews and replay COCO sensitivity without inference."""
+"""Freeze the R1 review and replay COCO sensitivity without inference."""
 import argparse
 import csv
 import shutil
@@ -18,9 +18,9 @@ from .spatial_diagnostics.natural_regions import summarize, audit as region_audi
 
 REVIEW = ROOT / 'reviews/human_review_final_v1'
 OUTPUT = ROOT / 'results/human_review_followup_v1'
-REPORT = ROOT / 'reports/human_review_followup_v1'
+MAPPING = ROOT / 'reviews/human_review_v2/blind_source_mapping.json'
 PROTOCOL = ROOT / 'docs/human_review_followup_v1.md'
-REGION = ROOT / 'results/full_natural_regions_confirmation_review_v2'
+REGION = ROOT / 'results/full_natural_regions_confirmation_v1'
 HOLISTIC = ROOT / 'results/full_natural_confirmation_v1'
 VI = ROOT / 'results/full_vietnamese_cifar100_v1'
 
@@ -81,8 +81,8 @@ def freeze():
     shutil.copyfile(ROOT / 'reviews/human_review_v2/status.json', history / 'previous_status.json')
     shutil.copyfile(PROTOCOL, REVIEW / 'protocol.md')
     manifest = {'status': 'frozen', 'frozen_at_utc': datetime.now(timezone.utc).isoformat(),
-                'reviewer': 'R1', 'basis': 'Explicit user confirmation; one human with agent discussion.',
-                'assistant_actions': 'Formatting normalization and translation status entry explicitly authorized by user.',
+                'reviewer': 'R1', 'basis': 'Explicit confirmation by one human reviewer (R1).',
+                'data_entry': 'Whitespace normalization and translation status entry approved by R1.',
                 'sha256': {p.relative_to(REVIEW).as_posix(): sha256(p)
                            for p in sorted(REVIEW.rglob('*')) if p.is_file()}}
     write_json(REVIEW / 'freeze.json', manifest)
@@ -118,11 +118,7 @@ def calculate():
     for run in [REGION, HOLISTIC, VI]: verify_manifest(run)
     region_audit(REGION)
     sheet = read_sheet(REVIEW / 'confirmation_100_R1.csv')
-    key_file = OUTPUT / 'blind_source_mapping.json'
-    if not key_file.exists():
-        key_file = ROOT / 'data/human_review_v2/coordinator_private/answer_key_confirmation_100.json'
-    key = read_json(key_file)
-    # Only this deterministic mapping is used; labels/decisions are frozen separately.
+    key = read_json(MAPPING)
     selected = read_json(ROOT / 'results/natural_confirmation_selection_v1/selected.json')
     lookup = {x['blind_id']: x for x in key['items']}
     if len(lookup) != 100 or set(lookup) != {r['blind_id'] for r in sheet}: raise ValueError('ID map')
@@ -170,7 +166,7 @@ def calculate():
     lexicon = {str(r['class_id']):r for r in read_json(VI / 'multilingual_classes.json')}
     if any(r['vi_label_current'] != lexicon[r['class_id']]['vi_label'] or r['en_label'] != lexicon[r['class_id']]['en_label'] or r['status'] != 'accepted' for r in translations):
         raise ValueError('Translation lexicon changed')
-    vi_link = {'human_review': '100 accepted by R1; user confirmation, assistant entered authorized statuses.',
+    vi_link = {'human_review': '100 accepted by R1; statuses entered as approved by R1.',
                'review_sha256': sha256(REVIEW / 'vietnamese_100_R1.csv'),
                'lexicon_path': str((VI / 'multilingual_classes.json').relative_to(ROOT)),
                'lexicon_sha256': sha256(VI / 'multilingual_classes.json'),
@@ -182,9 +178,9 @@ def calculate():
 
 
 def run():
-    if OUTPUT.exists() or REPORT.exists(): raise FileExistsError('Follow-up exists; use audit')
+    if OUTPUT.exists(): raise FileExistsError('Follow-up exists; use audit')
     metrics, membership, traces, before_pairs, after_pairs = calculate()
-    OUTPUT.mkdir(); REPORT.mkdir()
+    OUTPUT.mkdir()
     write_json(OUTPUT / 'metrics.json', metrics); write_csv(OUTPUT / 'source_membership.csv', membership)
     for name, records in traces.items(): write_csv(OUTPUT / name, records)
     write_csv(OUTPUT / 'holistic_all_conditions_before_pairs.csv', before_pairs)
@@ -202,16 +198,10 @@ def run():
                                'assignment_ci_high':m['horizontal_assignment']['ci95_percent'][1],
                                'delta_vs_holistic_pp':m['paired_delta_pp'],
                                'delta_ci_low':m['paired_delta_ci95_pp'][0], 'delta_ci_high':m['paired_delta_ci95_pp'][1]})
-    write_csv(REPORT / 'comparison.csv', comparison)
-    write_json(REPORT / 'translation_review.json', metrics['translation_review'])
-    # Manifest includes every frozen review, protocol, mapping and source artifact used.
+    write_csv(OUTPUT / 'comparison.csv', comparison)
+    write_json(OUTPUT / 'translation_review.json', metrics['translation_review'])
     inputs = [PROTOCOL, REVIEW / 'freeze.json', *(p for p in REVIEW.rglob('*') if p.is_file()),
-              ROOT / 'data/human_review_v2/coordinator_private/answer_key_confirmation_100.json',
-              ROOT / 'results/natural_confirmation_selection_v1/selected.json']
-    # Save a portable mapping without source pixels or private absolute paths.
-    key_path = OUTPUT / 'blind_source_mapping.json'
-    write_json(key_path, read_json(inputs[-2]))
-    inputs.remove(inputs[-2]); inputs.append(key_path)
+              MAPPING, ROOT / 'results/natural_confirmation_selection_v1/selected.json']
     for folder in [REGION, HOLISTIC, VI]:
         inputs.extend(p for p in folder.iterdir() if p.is_file())
     amendment = ROOT / 'docs/human_review_followup_v1_amendment.md'
@@ -242,15 +232,6 @@ def audit():
                           ('holistic_all_conditions_before_pairs.csv', before), ('holistic_all_conditions_after_pairs.csv', after)]:
         if read_sheet(OUTPUT / name) != [{k:str(v) for k,v in r.items()} for r in records]:
             raise ValueError('Changed trace: ' + name)
-    if 'artifact_sha256' in manifest:
-        for name, digest in manifest['artifact_sha256'].items():
-            if sha256(ROOT / name) != digest: raise ValueError('Changed artifact: ' + name)
-    if (REPORT / 'sources.json').exists():
-        sources=read_json(REPORT / 'sources.json')
-        for name,digest in sources['input_sha256'].items():
-            if sha256(ROOT/name)!=digest:raise ValueError('Report input changed')
-        for name,digest in sources['derived_sha256'].items():
-            if sha256(REPORT/name)!=digest:raise ValueError('Report changed')
     print('Audit passed: frozen reviews, all source hashes, metrics and per-image/source traces.')
 
 

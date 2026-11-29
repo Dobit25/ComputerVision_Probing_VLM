@@ -43,7 +43,7 @@
     "require_unique_category_instances": true,
     "exclude_crowd": true,
     "selection": "SHA256-ranked one directed object pair per source image, balanced relation quotas, before CLIP inference",
-    "review": "assistant visual review blinded to CLIP outputs; not independent human annotation",
+    "review": "visual screening blinded to CLIP outputs; not independent human annotation",
     "transforms": ["original", "horizontal_flip"],
     "templates": "same three spatial templates; medium=photo",
     "primary_template": 2

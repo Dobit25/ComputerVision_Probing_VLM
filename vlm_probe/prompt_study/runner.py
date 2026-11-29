@@ -1,4 +1,4 @@
-"""Live GPU evaluator for the 7-template standard dataset suite and probing prompt suites (P3.1-P3.3)."""
+"""GPU evaluator for the prompt template suites."""
 
 import time
 from pathlib import Path
@@ -67,7 +67,6 @@ def run_dataset_prompt_study(dataset_name, smoke=False, run_name=None):
         text_embeddings[tid] = t_emb.numpy()
         scores_by_template[tid] = engine.scores(image_features, t_emb)
 
-    # Text-embedding ensemble (CLIP-style two-stage L2 normalization)
     emb_ens_vec, alignment_norms = text_embedding_ensemble(list(text_embeddings.values()))
     emb_ens_scores = engine.scores(image_features, engine.torch.from_numpy(emb_ens_vec))
 
@@ -130,12 +129,10 @@ def run_probing_prompt_study(smoke=False, run_name=None):
     engine = Engine(out, {"model_config": study_cfg["model_config"]}, manifest)
     all_scenes = materialize(ROOT, seed=14)
 
-    # 1. Counting (1,080 unique scenes)
     counting_rows = [r for r in all_scenes if r["task"] == "counting"]
     if smoke:
         counting_rows = counting_rows[:60]
 
-    # 2. Negation (720 unique scenes, deduplicated from with_without condition)
     negation_rows = [r for r in all_scenes if r["task"] == "negation" and r["condition"] == "with_without"]
     if smoke:
         negation_rows = negation_rows[:60]
@@ -214,4 +211,3 @@ def sha256_of_list(items):
     import hashlib
     import json
     return hashlib.sha256(json.dumps(list(items)).encode("utf-8")).hexdigest()
-

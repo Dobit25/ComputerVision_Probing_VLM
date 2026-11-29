@@ -1,0 +1,8 @@
+{
+  "run": "results/full_prompt_probing_v1",
+  "artifact_integrity_verified": true,
+  "manifest_sha256": "0c33a14e0fab62e8f97823d44a4c969af997ae90029cc44686c31c61a2c1653e",
+  "metrics_recomputed": true,
+  "legacy_config_protocol_note": null,
+  "derived_sha256": {}
+}
