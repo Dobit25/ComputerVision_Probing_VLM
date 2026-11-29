@@ -100,7 +100,7 @@ def fig_counting_negation(plt, diag):
             ax.text(j, i, str(conf[i, j]), ha='center', va='center', fontsize=6,
                     color='white' if conf[i, j] / conf[i].sum() > 0.45 else 'black')
     ax.set_xticks(range(6), counts); ax.set_yticks(range(6), counts)
-    ax.set_xlabel('Predicted count'); ax.set_ylabel('True count'); ax.set_title('(b) Counting confusion (row %)')
+    ax.set_xlabel('Predicted count'); ax.set_ylabel('True count'); ax.set_title('(b) Confusion: image counts\n(shade = row %)')
     for side in ('top', 'right'):
         ax.spines[side].set_visible(True)
     ax = axes[2]
