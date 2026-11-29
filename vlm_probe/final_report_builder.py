@@ -273,8 +273,8 @@ def collect():
     v['RViTokEn'] = f2(dv['mean_label_tokens']['en'])
     v['RViTokDia'] = f2(dv['mean_label_tokens']['vi'])
     v['RViTokNoDia'] = f2(dv['mean_label_tokens']['vi_no_diacritics'])
-    top = dv['top10_vi_diacritics_classes'][:4]
-    v['RViTopClasses'] = ', '.join(f"\\emph{{{t['en_label']}}} {t['acc_vi_diacritics']:.0f}\\%" for t in top)
+    top = [f"\\emph{{{t['vi_label']}}} ({t['acc_vi_diacritics']:.0f}\\%)" for t in dv['top10_vi_diacritics_classes'][:4]]
+    v['RViTopClasses'] = ', '.join(top[:-1]) + ' and ' + top[-1]
     return v
 
 
@@ -504,6 +504,8 @@ def check():
             problems.append(f'{name}: dash or minus glyphs {sorted(bad)} (hyphens only)')
         if re.search(r'\b\w*AI\b', text):
             problems.append(f'{name}: mentions AI')
+        if re.search(r'github', text, re.IGNORECASE):
+            problems.append(f'{name}: mentions GitHub')
     return problems
 
 
@@ -513,7 +515,8 @@ def main(argv=None):
     a = p.parse_args(argv)
     if a.check:
         problems = check()
-        print(json.dumps({'passed': not problems, 'problems': problems}, indent=1), flush=True)
+        n_refs = (OUT / 'references.tex').read_text(encoding='utf-8').count('\\bibitem')
+        print(json.dumps({'passed': not problems, 'problems': problems, 'references': n_refs}, indent=1), flush=True)
         sys.exit(1 if problems else 0)
     write()
 

@@ -6,7 +6,8 @@
 
 - Template IEEE conference (IEEEtran, hai cột, Times New Roman 10pt), đúng khung thầy yêu cầu: **Introduction** (vấn đề, tổng quan, đóng góp), **Related Work** (ai làm gì, khoảng trống, bảng đối chiếu), **Methodology** (loại nghiên cứu, RQ1-RQ4, phương pháp), **Results**, **Discussion** (diễn giải, giới hạn, hướng phát triển, kết luận).
 - Dài **5 trang** kể cả tài liệu tham khảo, theo khung 4-5 trang thầy đưa (thay cho mốc 6-8 trang ghi trong plan).
-- Chỉ dùng dấu gạch nối (không en dash, em dash hay dấu trừ), không nhắc AI. Một checkpoint CLIP ViT-B/32, không khái quát cho mọi VLM.
+- Chỉ dùng dấu gạch nối (không en dash, em dash hay dấu trừ), không nhắc AI, không nhắc kho mã nguồn trực tuyến. Một checkpoint CLIP ViT-B/32, không khái quát cho mọi VLM.
+- **9 tài liệu tham khảo chọn lọc**: CLIP, 6 công trình thầy nêu (ARO, Winoground, What'sUp, VSR, NegBench, ReCLIP), Paiss et al. (counting), M-CLIP (đa ngôn ngữ). Mỗi khẳng định về tài liệu khớp với tóm tắt gốc; danh sách đầy đủ 25 mục đã kiểm nằm ở `docs/references/final_literature.bib`.
 
 ## Số liệu không gõ tay
 
@@ -21,7 +22,7 @@ cd reports/final_report_v1
 tectonic main.tex                                   # rồi đổi tên main.pdf thành final_report.pdf
 ```
 
-`--check` báo lỗi nếu số liệu, bảng, tài liệu hay hình lệch với artifact, nếu `main.tex` có số thập phân gõ tay, có macro chưa định nghĩa, có dấu gạch dài hoặc nhắc AI.
+`--check` báo lỗi nếu số liệu, bảng, tài liệu hay hình lệch với artifact, nếu `main.tex` có số thập phân gõ tay, có macro chưa định nghĩa, có dấu gạch dài, nhắc AI hoặc nhắc GitHub.
 
 ## Cần nhóm xác nhận trước khi nộp
 
