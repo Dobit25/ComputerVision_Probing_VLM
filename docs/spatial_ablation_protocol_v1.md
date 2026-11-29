@@ -1,6 +1,6 @@
 # Giao thức T2: Spatial ablation và oracle bbox baseline (v1)
 
-Trạng thái: **frozen** (chốt trước mọi suy luận GPU mới của T2). Config máy đọc: [`configs/spatial_ablation_v1.json`](../configs/spatial_ablation_v1.json). Thuộc WS1 phần 2, Chặng 1 trong [`1124.md`](../1124.md).
+Trạng thái: **frozen** (chốt trước mọi suy luận GPU mới của T2). Config máy đọc: [`configs/spatial_ablation_v1.json`](../configs/spatial_ablation_v1.json).
 
 ## 1. Câu hỏi
 
@@ -58,10 +58,10 @@ Trước khi tính điều kiện 2, run tái tạo điểm holistic center-crop
 
 ```powershell
 $env:CUBLAS_WORKSPACE_CONFIG=':4096:8'
-python -m vlm_probe.spatial_diagnostics.ablation_v1 run --smoke --run-name smoke_spatial_ablation_v1
-python -m vlm_probe.spatial_diagnostics.ablation_v1 audit --run-name smoke_spatial_ablation_v1
-python -m vlm_probe.spatial_diagnostics.ablation_v1 run --run-name full_spatial_ablation_v1
-python -m vlm_probe.spatial_diagnostics.ablation_v1 audit --run-name full_spatial_ablation_v1
+python -m vlm_probe.spatial_diagnostics.ablation run --smoke --run-name smoke_spatial_ablation_v1
+python -m vlm_probe.spatial_diagnostics.ablation audit --run-name smoke_spatial_ablation_v1
+python -m vlm_probe.spatial_diagnostics.ablation run --run-name full_spatial_ablation_v1
+python -m vlm_probe.spatial_diagnostics.ablation audit --run-name full_spatial_ablation_v1
 ```
 
 - `run` từ chối chạy nếu config không `frozen`, hoặc nếu giao thức/config chưa commit hay có thay đổi chưa commit; manifest ghi commit và thời điểm commit của giao thức, phải sớm hơn `started_at_utc`.
