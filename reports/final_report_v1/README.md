@@ -24,7 +24,7 @@ tectonic main.tex                                   # rồi đổi tên main.pdf
 
 `--check` báo lỗi nếu số liệu, bảng, tài liệu hay hình lệch với artifact, nếu `main.tex` có số thập phân gõ tay, có macro chưa định nghĩa, có dấu gạch dài, nhắc AI hoặc nhắc GitHub.
 
-## Cần nhóm xác nhận trước khi nộp
+## Trước khi nộp
 
-- MSSV của Nguyễn Dương Hiếu đang ghi `1123035` (7 chữ số, các bạn khác 8 chữ số).
+- MSSV của Nguyễn Dương Hiếu là `1123035` (đã được Hiếu xác nhận ngày 29/11/2026, dù ngắn hơn các MSSV khác một chữ số).
 - Cả nhóm đọc lại phần số liệu và thông tin tác giả.
