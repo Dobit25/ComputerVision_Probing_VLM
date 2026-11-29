@@ -1,0 +1,38 @@
+{
+  "inputs_sha256": {
+    "reports/baseline/summary.csv": "c6096f0e14abe32499215cc2d904998a8c798904bb3c8b87a747fdb42be3101f",
+    "reports/research_review_v2/multidomain_summary.csv": "f20954f779de52222f763c5ef2eea9a31ace2dd4140bb49eafe6bc887d70f58d",
+    "results/evidence_matrix_1117_v1/metrics.json": "881a7e9d52c7b5c2aece21637ebce48b57af0c61f07a2d2db8dfe77f6f66c936",
+    "results/final_diagnostics_v1/metrics.json": "c0bed85b3bd610bc6595f67bef8b1819a0affe25ae75f02de2ba69be1ce7317c",
+    "results/full_depth_category_v1/metrics.json": "c7a29c80ba3d82eb9ea1847b2766ee4729e523900b72db0c25991d8d57a2d335",
+    "results/full_depth_spatial_v1/metrics.json": "9caf3f2f5c4e1fc8686ebc4ae93e5182f751fa8cf356edba98f209e984cfceb2",
+    "results/full_natural_recognition_v1/metrics.json": "30a388a9d692318a08017ce4c8105059b1a49e9dc6ca50fdc966af66e595db13",
+    "results/full_natural_unseen_holdout_v1/metrics.json": "2080f7a535deb2566ba6d210b56b39d30b246d9b815410ebd8ef8f623b753fb0",
+    "results/full_probing_clip_b32_v1/metrics.json": "07971fe51355da6d9ad3334248efd74dd14df92f176a3b96a69381eed70c6587",
+    "results/full_probing_clip_b32_v1/predictions.jsonl": "f0f3daf364ee01800e3a1d14bb8d1ba58b24d2c63c7150f5b458a01e781918a1",
+    "results/full_prompt_cifar100_v1/metrics.json": "47fdca5496007d0c8d29e30a8153a5cc54aeb47b62cbdb66ed28da205e4d985d",
+    "results/full_prompt_probing_review_v2/metrics.json": "038de060de3b36a9920ca26d10e746f195f182740f58504e0e086b70f60373b8",
+    "results/full_spatial_ablation_v1/metrics.json": "82a9f4ae2ba370f24040bfef0694339618f98208e430f8880a96670777d3e5a2",
+    "results/full_spatial_mitigation_review_v2/metrics.json": "42d2e3da648a61497c77023a1e50f2919621d677347d8d0f5eb067a44e755e96",
+    "results/full_vietnamese_cifar100_v1/metrics.json": "c1827475843b43af48a3349dc797c663c1df683d8c3300252ec607ca5ae3854a",
+    "results/human_review_iaa_set_b_v1/metrics.json": "889133d363f34b4847af6c41b28b319395b0278b0ecce4f7a5e80bc8115bfcdf",
+    "reviews/natural_unseen_holdout_v1/pre_adjudication_iaa.json": "4bd63d58b053218b6c484abc43ab99b6a6c47bbdb14c4463f62549542b884588"
+  },
+  "bibliography_sha256": "968308a917f8590c3e6d7fb4cb5fb07d2b331e9d8d302f6e3335d4188f6d83fd",
+  "baseline_predictions_sha256": {
+    "full_cifar100_clip_b32_v1": "fd7917f8195a0b93ac3d8fb10515f7638109903bd9c3a4a4931b2778a2ca0d7c",
+    "full_flowers102_clip_b32_v2": "8dbddbfe7b4d971a3e5b45938c3e3893f9b8fa2132716981255daa7acb414f6a",
+    "full_oxford_pet_clip_b32_v3": "0f8a933da290afcf131b7492be6e166c0febef9ec07c80f203e40123055754b7",
+    "full_dtd_clip_b32_v3": "794dbfb8310a918d2824d3ece4ee2db4fd3a7c07f080d6a59c219affbe206344",
+    "full_food101_clip_b32_v3": "ec6f3c8408afbb8b12bfdd274a836a5a6617eb76323e900c01fa24b16a8f5650"
+  },
+  "figures_sha256": {
+    "fig_counting_negation.pdf": "17c80b45faf294a4cce4386b6b28faf7f8831780eea3c39ce152ab86b5ad2712",
+    "fig_vietnamese_hybrid.pdf": "ae47412ced653fa7cab48b71ab24bccc5c6a1aba5e7f82003aa400770d626829"
+  },
+  "generated_sha256": {
+    "numbers.tex": "152a99f9f541425128046b2f4ea93253bdb89391e7a7ad2fc8f493db59a17357",
+    "tables.tex": "85c8248f7a883543c3258d418c0404d500290228ea123e153fc77844ac10d1f7",
+    "references.tex": "c4cc7310004981d8d7b54a163e4ea3322971e695453952c7f83d04f6427a149f"
+  }
+}
