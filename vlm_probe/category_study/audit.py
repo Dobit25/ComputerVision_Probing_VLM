@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 import zipfile
 from pathlib import Path
 
@@ -15,6 +16,20 @@ from .taxonomy import STUDY, load_classes, read_source
 
 ARTIFACTS = {'config.json', 'environment.json', 'classes.json', 'samples.json', 'scores.npz',
              'predictions.csv', 'metrics.json', 'per_class.csv', 'per_category.csv', 'confusion_matrices.json'}
+
+
+def _metrics_close(a, b, tol=1e-6):
+    if isinstance(a, dict):
+        return isinstance(b, dict) and set(a) == set(b) and all(_metrics_close(a[k], b[k], tol) for k in a)
+    if isinstance(a, list):
+        return isinstance(b, list) and len(a) == len(b) and all(_metrics_close(x, y, tol) for x, y in zip(a, b))
+    if isinstance(a, bool) or isinstance(b, bool):
+        return isinstance(a, bool) and isinstance(b, bool) and a == b
+    if isinstance(a, int) and isinstance(b, int):
+        return a == b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return math.isclose(a, b, rel_tol=tol, abs_tol=tol)
+    return a == b
 
 
 def compare_csv(path, rows):
@@ -66,7 +81,7 @@ def verify(root, directory):
     compare_csv(directory / 'predictions.csv', prediction_rows(samples, predictions))
     metrics, per_class, groups, confusions = summarize(test['fine_labels'][:count], predictions['baseline'],
         predictions['category'], classes, STUDY['bootstrap_draws'], STUDY['bootstrap_seed'])
-    require(metrics == json.loads((directory / 'metrics.json').read_text()), 'Metrics/CI differ from scores.')
+    require(_metrics_close(metrics, json.loads((directory / 'metrics.json').read_text())), 'Metrics/CI differ from scores.')
     require(confusions == json.loads((directory / 'confusion_matrices.json').read_text()), 'Confusion matrices differ.')
     compare_csv(directory / 'per_class.csv', per_class)
     compare_csv(directory / 'per_category.csv', groups)

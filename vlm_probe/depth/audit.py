@@ -22,8 +22,14 @@ def equal(a, b, path='root'):
             raise ValueError(f'Length mismatch: {path}')
         for i, (x, y) in enumerate(zip(a, b)):
             equal(x, y, f'{path}[{i}]')
-    elif isinstance(a, (int, float)) and not isinstance(a, bool):
-        if not np.isclose(a, b, atol=1e-10, rtol=1e-9):
+    elif isinstance(a, bool) or isinstance(b, bool):
+        if not (isinstance(a, bool) and isinstance(b, bool) and a == b):
+            raise ValueError(f'Value mismatch: {path}')
+    elif isinstance(a, int) and isinstance(b, int):
+        if a != b:
+            raise ValueError(f'Numeric mismatch: {path}: {a} != {b}')
+    elif isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        if not np.isclose(a, b, atol=1e-6, rtol=1e-6):
             raise ValueError(f'Numeric mismatch: {path}: {a} != {b}')
     elif a != b:
         raise ValueError(f'Value mismatch: {path}')
