@@ -4,7 +4,7 @@ Giao thức được viết sau khi đã xem kết quả core/category v1, trư�
 
 ## Phạm vi và thứ tự
 
-Một checkpoint OpenAI CLIP ViT-B/32, cùng adapter QuickGELU, preprocessing, FP32, batch ảnh 32, seed suy luận 0, môi trường conda gen. Không huấn luyện hoặc chọn prompt theo accuracy. Năm baseline cũ giữ nguyên. Thứ tự: cố định giao thức → phân tích kết quả cũ → spatial mới → category đối chứng → ảnh tự nhiên → báo cáo.
+Một checkpoint CLIP ViT-B/32, cùng adapter QuickGELU, preprocessing, FP32, batch ảnh 32, seed suy luận 0, môi trường Conda cố định. Không huấn luyện hoặc chọn prompt theo accuracy. Năm baseline cũ giữ nguyên. Thứ tự: cố định giao thức → phân tích kết quả cũ → spatial mới → category đối chứng → ảnh tự nhiên → báo cáo.
 
 RQ1: dự đoán quan hệ có nhất quán khi đổi vị trí, đảo cách nhắc hai vật thể, thay mẫu câu, thay thuộc tính không quyết định quan hệ?
 RQ2: category đúng thay đổi cạnh tranh giữa lớp đúng và đối thủ như thế nào so với category sai và phần thêm trung tính?
@@ -40,7 +40,7 @@ Nguồn COCO val2017, instances annotation chính thức; mục tiêu 200 ảnh 
 
 Xếp ứng viên bằng SHA256 của seed/ID ảnh/ID annotation; tối đa một cặp có hướng mỗi ảnh, quota quan hệ cân bằng. Tạo danh sách dự phòng cố định, ghi mọi quyết định nhận/loại. Nếu thiếu ảnh sau lọc, chỉ được điều chỉnh tiêu chí trước suy luận và ghi amendment; không lặng lẽ đổi ngưỡng theo kết quả.
 
-Rà soát gồm (1) validator hình học thứ hai kiểm nhãn từ box/center crop, (2) trợ lý xem contact sheets có ID, hai box và caption; không xem score CLIP. Loại ảnh hai vật thể khó nhận ra, nhãn sai/mơ hồ, ảnh/crop lỗi hoặc có nhiều vật thể cùng loại khiến caption không rõ. Đây không phải hai annotator người độc lập; không báo inter-annotator agreement. Ghi reviewer, tiêu chí, image hash và lý do loại. Người nghiên cứu có thể review lại toàn bộ manifest.
+Rà soát gồm (1) validator hình học thứ hai kiểm nhãn từ box/center crop, (2) sàng lọc trực quan trên contact sheets có ID, hai box và caption; không xem score CLIP. Loại ảnh hai vật thể khó nhận ra, nhãn sai/mơ hồ, ảnh/crop lỗi hoặc có nhiều vật thể cùng loại khiến caption không rõ. Đây không phải hai annotator người độc lập; không báo inter-annotator agreement. Ghi reviewer, tiêu chí, image hash và lý do loại. Người nghiên cứu có thể review lại toàn bộ manifest.
 
 Mỗi ảnh gốc thêm horizontal flip; trái/phải đảo, trên/dưới giữ nguyên. Tổng dự kiến 400 ảnh đầu vào, 2.400 phép thử (3 template × 2 thứ tự). T0 đổi drawing→photo; T1/T2 giống spatial; T2-forward là metric chính. Bootstrap theo 200 ảnh nguồn, giữ flip/caption cùng nhóm. Đo accuracy, thứ tự tương đương và cặp gốc/flip cùng đúng; không gọi flip là ảnh mới độc lập. Nhãn là vị trí 2D trong ảnh, không phải suy luận không gian 3D. COCO khác hình học cả vật thể, bố cục và nền nên chênh accuracy không cô lập một yếu tố duy nhất. Không giả định COCO chưa xuất hiện trong dữ liệu pretraining CLIP.
 
@@ -49,3 +49,7 @@ Annotations COCO CC BY 4.0; giấy phép ảnh theo metadata từng ảnh, lưu 
 ## 5. Tiêu chí hoàn thành và giới hạn
 
 Mỗi nhánh có smoke, full run, audit tính lại từ scores, manifest đầu vào/đầu ra và source snapshot. Tests tập trung vào đảo quan hệ, bảo toàn nhóm, nhãn renderer, permutation, neutral token matching và audit phát hiện sai dữ liệu. Báo cáo trình bày RQ→đối chứng→kết quả→giới hạn, công bố cả kết quả không ủng hộ giả thuyết. Chưa có can thiệp vào activation hoặc phân tích lớp encoder; kết luận thuộc hành vi mô hình, không phải xác định cơ chế neuron.
+
+## Bổ sung A1 — khả thi nguồn ảnh, trước mọi suy luận ảnh tự nhiên
+
+Lọc annotation COCO val2017 bằng tiêu chí gốc chỉ cho 154 cặp có hướng thuộc 70 ảnh (quota dự phòng trái/phải/trên/dưới: 16/19/18/17). Đã khảo sát số lượng từ metadata với vài ngưỡng lỏng hơn, không chạy CLIP hoặc chọn theo accuracy; không dùng các ngưỡng lỏng đó cho bộ cuối. Quyết định mở rộng nguồn sang **COCO val2014**, vẫn giữ nguyên tất cả ngưỡng hình học, tính duy nhất của category và mục tiêu 200 ảnh/50 mỗi quan hệ. `image_split=val2014` và member `instances_val2014.json` trong config thay thế chỉ định val2017 ở mục 4. Đây là thay đổi nguồn để đủ số lượng, không phải lựa chọn mô hình/prompt theo kết quả. Spatial và category không thay đổi thiết kế; mỗi run giữ phiên bản config/protocol tại thời điểm chạy.

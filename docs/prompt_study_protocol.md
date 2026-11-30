@@ -1,8 +1,8 @@
 # Giao Thức Nghiên Cứu Độ Nhạy Prompt & Gộp Nhiều Prompt (Prompt Sensitivity & Ensembling — P3.1–P3.4)
 
 - **Phiên bản giao thức:** `prompt_study_v1`
-- **Model cố định:** `OpenAI CLIP ViT-B/32` (`QuickGELU`, `FP32`, `batch_size = 32`, `seed = 0`)
-- **Mục tiêu:** Trả lời câu hỏi nghiên cứu **`RQ3`** trong [`docs/p0_requirements_and_rqs.md`](p0_requirements_and_rqs.md):
+- **Model cố định:** `CLIP ViT-B/32` (`QuickGELU`, `FP32`, `batch_size = 32`, `seed = 0`)
+- **Mục tiêu:** Trả lời câu hỏi nghiên cứu **`RQ3`**:
   > *Độ nhạy với cách viết prompt (prompt sensitivity) biến thiên như thế nào giữa các tác vụ nhận diện chuẩn và tác vụ suy luận cấu trúc, và phương pháp gộp nhiều prompt (text-embedding ensemble hoặc logit/probability average ensemble) cải thiện được những lỗi nào và **không** thể cứu vãn những lỗi nào?*
 
 ---
@@ -24,8 +24,8 @@ Mỗi bộ dữ liệu được đánh giá trên **7 template đơn cố địn
    - `oxford_pet`: `a centered photo of a {class}, a domestic pet.`
    - `dtd`: `a close-up surface texture of {class}.`
    - `food101`: `a dish of {class}, a type of food.`
-6. **`T5_bright` (Biến thể ánh sáng OpenAI-style):** `a bright photo of a {class}.`
-7. **`T6_cropped` (Biến thể khung hình OpenAI-style):** `a cropped photo of a {class}.`
+6. **`T5_bright` (biến thể ánh sáng theo template gốc của CLIP):** `a bright photo of a {class}.`
+7. **`T6_cropped` (biến thể khung hình theo template gốc của CLIP):** `a cropped photo of a {class}.`
 
 ### 1.2. Ba tác vụ Probing cấu trúc (`counting`, `spatial`, `negation`)
 1. **Counting (`5` templates trên 1.080 ảnh hình học, ứng viên $k = 1, \dots, 6$):**

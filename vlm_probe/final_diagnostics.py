@@ -1,16 +1,4 @@
-"""WS3 (1124.md, Chang 2): offline deep diagnostics for counting, negation and Vietnamese prompts.
-
-    run    compute from committed artifacts only (no inference) into results/final_diagnostics_v1/
-    audit  recompute, compare with the saved outputs, and cross-check the T0 evidence matrix
-
-Negation: accuracy by true label (affirmative 'present' vs negative 'absent') overall and per template,
-2x2 confusion, affirmative prediction bias, four-trial consistency.
-Counting: all vs control-correct vs control-wrong, per true count 1-6 (accuracy, MAE, signed error,
-rate of answering 'one'), size regimes, 6x6 confusion.
-Vietnamese: per-class accuracy in six prompt conditions, best/zero classes, a score-blind cognate
-heuristic, and Spearman correlations between BPE token counts and the per-class accuracy drop.
-CIs: group bootstrap (scene group or class), 2,000 draws, seed 1402.
-"""
+"""Offline diagnostics for counting, negation and Vietnamese prompts."""
 from __future__ import annotations
 
 import argparse
@@ -28,7 +16,7 @@ from .io_utils import sha256, write_json
 OUT = ROOT / 'results/final_diagnostics_v1'
 PROBING = ROOT / 'results/full_probing_clip_b32_v1/predictions.jsonl'
 PROBING_METRICS = ROOT / 'results/full_probing_clip_b32_v1/metrics.json'
-EVIDENCE = ROOT / 'results/evidence_matrix_1117_v1/metrics.json'
+EVIDENCE = ROOT / 'results/evidence_matrix_v1/metrics.json'
 VI = ROOT / 'results/full_vietnamese_cifar100_v1'
 CIFAR_BASE = ROOT / 'results/full_cifar100_clip_b32_v1/predictions.csv'
 INPUTS = [PROBING, PROBING_METRICS, EVIDENCE, VI / 'scores.npz', VI / 'metrics.json', VI / 'bpe_diagnostics.json',
@@ -36,10 +24,8 @@ INPUTS = [PROBING, PROBING_METRICS, EVIDENCE, VI / 'scores.npz', VI / 'metrics.j
 DRAWS, SEED = 2000, 1402
 VI_CONDITIONS = ('en_baseline', 'vi_diacritics', 'vi_no_diacritics', 'en_frame_vi_label', 'vi_frame_en_label',
                  'vi_en_bilingual')
-COGNATE_MIN_RATIO = 0.5  # fixed before looking at per-class accuracy
+COGNATE_MIN_RATIO = 0.5
 
-
-# ---------------------------------------------------------------- helpers
 
 def rate(flags, groups):
     flags = np.asarray(flags, dtype=float)
@@ -79,8 +65,6 @@ def load_probing():
         return [json.loads(line) for line in f]
 
 
-# ---------------------------------------------------------------- negation
-
 def negation_metrics(rows):
     neg = [r for r in rows if r['task'] == 'negation']
     for r in neg:
@@ -118,8 +102,6 @@ def negation_metrics(rows):
     return out, table
 
 
-# ---------------------------------------------------------------- counting
-
 def counting_metrics(rows):
     cnt = [r for r in rows if r['task'] == 'counting']
     if any(r['target'] != r['number'] - 1 for r in cnt):
@@ -152,8 +134,6 @@ def counting_metrics(rows):
     out['confusion_rows_true_cols_pred'] = confusion.tolist()
     return out, table
 
-
-# ---------------------------------------------------------------- Vietnamese
 
 def cognate_ratio(en_label, vi_plain):
     en = en_label.replace('_', ' ').lower()
@@ -226,8 +206,6 @@ def vietnamese_metrics():
     return metrics, per_class
 
 
-# ---------------------------------------------------------------- cross-checks
-
 def evidence_checks(counting, negation):
     ev = read_json(EVIDENCE)
     checks = {
@@ -250,7 +228,7 @@ def evidence_checks(counting, negation):
     checks['negation_affirmative_rate'] = abs(negation['all']['affirmative_prediction_rate']['percent'] / 100
                                               - core['negation']['affirmative_choice_rate']) < 1e-12
     if not all(checks.values()):
-        raise ValueError(f'Cross-check with evidence_matrix_1117_v1 failed: {checks}')
+        raise ValueError(f'Cross-check with evidence_matrix_v1 failed: {checks}')
     reference = {'counting_seed0_ci95_percent': [100 * v for v in core['counting']['accuracy_ci95_group_bootstrap']],
                  'negation_seed0_ci95_percent': [100 * v for v in core['negation']['accuracy_ci95_group_bootstrap']]}
     return checks, reference
@@ -265,7 +243,7 @@ def compute():
     metrics = {'study': 'final_diagnostics_v1', 'new_inference': False,
                'bootstrap': {'draws': DRAWS, 'seed': SEED, 'unit': 'scene group (probes) or class (Spearman)'},
                'negation': negation, 'counting': counting, 'vietnamese': vietnamese,
-               'cross_checks_evidence_matrix_1117': checks, 'reference_original_seed0': reference}
+               'cross_checks_evidence_matrix': checks, 'reference_original_seed0': reference}
     return metrics, {'negation_deep.csv': neg_table, 'counting_deep.csv': count_table,
                      'vietnamese_per_class.csv': per_class}
 
@@ -284,7 +262,7 @@ def run():
                 'input_sha256': {p.relative_to(ROOT).as_posix(): sha256(p) for p in INPUTS},
                 'artifact_sha256': {p.name: sha256(p) for p in sorted(OUT.iterdir()) if p.is_file()}}
     write_json(OUT / 'manifest.json', manifest)
-    print(json.dumps(metrics['cross_checks_evidence_matrix_1117'], indent=1), flush=True)
+    print(json.dumps(metrics['cross_checks_evidence_matrix'], indent=1), flush=True)
 
 
 def audit():
@@ -301,7 +279,7 @@ def audit():
     for name, rows in tables.items():
         if [{k: str(v) for k, v in r.items()} for r in rows] != csv_rows(OUT / name):
             raise ValueError(f'{name} differs from recomputation.')
-    result = {'verified': True, 'new_inference': False, 'cross_checks': metrics['cross_checks_evidence_matrix_1117'],
+    result = {'verified': True, 'new_inference': False, 'cross_checks': metrics['cross_checks_evidence_matrix'],
               'denominators': {'counting': metrics['counting']['n_images'], 'negation': metrics['negation']['n_trials'],
                                'vietnamese': metrics['vietnamese']['n_images']}}
     write_json(OUT.parent / (OUT.name + '_audit.json'), result)

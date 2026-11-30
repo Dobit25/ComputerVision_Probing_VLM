@@ -1,8 +1,8 @@
 # Protocol T1 — đối chứng nhận dạng trên ảnh COCO (`natural_recognition_v1`)
 
-**Trạng thái: ĐÃ CHỐT (18/11/2026), trước khi có bất kỳ score T1 nào.** Soạn theo mục 4–6 của [1118.md](../1118.md). Nhóm đã xác nhận mọi mục **[ĐÃ CHỐT]** bên dưới sau hai vòng review foil; `configs/natural_recognition_v1.json` có `"status": "frozen"`. Mọi thay đổi sau thời điểm này cần một phiên bản config/protocol mới. Code từ chối chạy model khi config chưa `frozen` hoặc phiếu foil chưa đóng băng.
+**Trạng thái: ĐÃ CHỐT (18/11/2026), trước khi có bất kỳ score T1 nào.** Nhóm đã xác nhận mọi mục **[ĐÃ CHỐT]** bên dưới sau hai vòng review foil; `configs/natural_recognition_v1.json` có `"status": "frozen"`. Mọi thay đổi sau thời điểm này cần một phiên bản config/protocol mới. Code từ chối chạy model khi config chưa `frozen` hoặc phiếu foil chưa đóng băng.
 
-Phạm vi: một checkpoint OpenAI CLIP ViT-B/32 (`configs/clip_b32_cifar100.json`), không fine-tuning, không thêm model hay dataset.
+Phạm vi: một checkpoint CLIP ViT-B/32 (`configs/clip_b32_cifar100.json`), không fine-tuning, không thêm model hay dataset.
 
 ## 1. Câu hỏi nghiên cứu
 
@@ -48,7 +48,7 @@ Giới hạn đã biết: tầng 2 có thể quá dễ; kết quả báo riêng 
 
 ## 5. Review người (Task D)
 
-- Reviewer **[ĐÃ CHỐT]**: `tuan_dat`, một người chấm toàn bộ (vòng 1: 196 dòng; vòng 2: 13 dòng gồm 5 foil mới và 8 phân xử). Không có inter-annotator agreement. Agent không ký thay.
+- Reviewer **[ĐÃ CHỐT]**: `tuan_dat`, một người chấm toàn bộ (vòng 1: 196 dòng; vòng 2: 13 dòng gồm 5 foil mới và 8 phân xử). Không có inter-annotator agreement.
 - Mỗi dòng phiếu: `review_id, source_image_id, crop_sha256, role, replaced_object, kept_object, foil, foil_tier, candidate_version, reviewer_id, foil_absent, unambiguous, decision, reason, notes`.
 - Reviewer xem **đúng vùng 224×224 mô hình thấy** (centre canvas), có khung A/B. Bản lật là ảnh gương của cùng vùng nên một quyết định áp dụng cho cả hai biến thể.
 - `foil_absent` (yes/no/unsure): foil không xuất hiện trong vùng ảnh. `unambiguous` (yes/no/unsure): người xem không thể gọi vật bị thay bằng tên foil.
@@ -95,4 +95,4 @@ python -m vlm_probe.spatial_diagnostics.natural_recognition audit --run-name ful
 
 ## 9. Lưu trữ
 
-Kết quả: `results/{smoke,full}_natural_recognition_v1/` (config, protocol, manifest có hash input/code/checkpoint, trials, scores, predictions, pairs, metrics). Báo cáo: `reports/natural_recognition_v1/`. Review: `reviews/natural_recognition_v1/` (phiếu từng vòng, lịch sử, `freeze.json`). Kết quả âm hoặc không rõ đều được giữ và báo.
+Kết quả: `results/full_natural_recognition_v1/` (config, protocol, manifest có hash input/code/checkpoint, trials, scores, predictions, pairs, metrics). Review: `reviews/natural_recognition_v1/` (phiếu từng vòng, lịch sử, `freeze.json`). Kết quả âm hoặc không rõ đều được giữ và báo.

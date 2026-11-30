@@ -1,4 +1,4 @@
-"""Live GPU evaluator for Cross-Lingual Vietnamese Prompting on CIFAR-100 and Probing (P4.1)."""
+"""GPU evaluator for Vietnamese prompting on CIFAR-100."""
 
 import time
 from pathlib import Path
@@ -59,7 +59,6 @@ def run_cifar100_vietnamese_study(smoke=False, run_name=None):
         text_embeddings[cond_name] = t_emb.numpy()
         scores_dict[cond_name] = engine.scores(image_features, t_emb)
 
-    # Cross-lingual text embedding cosine similarity with English baseline per class
     en_emb = text_embeddings["en_baseline"]
     cross_lingual_sim = {}
     for cond_name, emb in text_embeddings.items():
@@ -71,7 +70,6 @@ def run_cifar100_vietnamese_study(smoke=False, run_name=None):
             "max_cosine_with_en_baseline": float(cos_per_class.max()),
         }
 
-    # Bilingual + English + Vietnamese embedding ensemble
     en_vi_emb_ens, _ = text_embedding_ensemble([
         text_embeddings["en_baseline"],
         text_embeddings["vi_diacritics"],
@@ -112,4 +110,3 @@ def run_cifar100_vietnamese_study(smoke=False, run_name=None):
         flush=True,
     )
     return suite_summary
-

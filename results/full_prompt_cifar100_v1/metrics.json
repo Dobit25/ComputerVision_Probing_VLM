@@ -173,5 +173,5 @@
   "num_classes": 100,
   "mean_class_template_alignment_norm": 0.9649235759978564,
   "min_class_template_alignment_norm": 0.9547241749158244,
-  "evaluation_seconds": 119.7391789000103
+  "evaluation_seconds": 111.50012769992463
 }

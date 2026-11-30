@@ -1,0 +1,19 @@
+{
+  "run": "results/full_prompt_flowers102_v1",
+  "artifact_integrity_verified": true,
+  "manifest_sha256": "70740105a0502b68e6cd4ecdafc6db34c66e6da52709d8ed0a0316295dce27fb",
+  "metrics_recomputed": true,
+  "n": 6149,
+  "baseline_predictions_identical": true,
+  "baseline_target_cosine_max_abs_difference": 2.980232238769531e-07,
+  "text_embedding_ensemble_construction_recomputed": true,
+  "limitation": null,
+  "legacy_config_protocol_note": null,
+  "derived_sha256": {
+    "classes.json": "06989e04603f8864b5ee018c72b83b19e38d68cf0dec009d22cfede2b354cef7",
+    "diagnostics.json": "045efe19d97cbf3e73954aa5c34eb0c53fb12906dd90e903949185d1444cb89c",
+    "per_class.csv": "feb2c88849e67676dc460811af20a041f094242c8a712f0ed713f26a18bf4171",
+    "predictions.csv": "1cc34385d284d4f54d959857ff0795308170be11a1cfef4f370e148eb7bc88c0",
+    "samples.json": "6d61552cc9cf989ea0f087eba3899be5fa5e8efac90c65a26791cf3cfd4ce19f"
+  }
+}

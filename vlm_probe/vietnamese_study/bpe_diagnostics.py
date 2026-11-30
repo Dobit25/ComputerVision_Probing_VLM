@@ -1,4 +1,4 @@
-"""BPE tokenization fertility and subword fragmentation diagnostics for Vietnamese vs English (P4.1)."""
+"""BPE fertility and subword fragmentation for Vietnamese versus English."""
 
 from pathlib import Path
 import numpy as np
@@ -14,7 +14,7 @@ CLIP_CONTEXT_LENGTH = 77
 
 
 def _get_bpe_encode():
-    """Return a function `encode(text) -> list[int]` using OpenAI CLIP's SimpleTokenizer (or deterministic GPT-2 byte-BPE fallback)."""
+    """Return a function `encode(text) -> list[int]` using the CLIP SimpleTokenizer (byte-level BPE fallback)."""
     try:
         from open_clip.tokenizer import SimpleTokenizer
         tokenizer = SimpleTokenizer()
@@ -24,8 +24,6 @@ def _get_bpe_encode():
         pat = re.compile(r"""'s|'t|'re|'ve|'m|'ll|'d|[\p{L}]+|[\p{N}]|[^\s\p{L}\p{N}]+""", re.IGNORECASE) if False else re.compile(
             r"""'s|'t|'re|'ve|'m|'ll|'d|[a-zA-Z]+|[0-9]|[^\s\w]+|\w+""", re.UNICODE
         )
-        # In OpenAI CLIP's English-centric byte-level BPE, ASCII words in core vocabulary map to ~1-1.3 tokens,
-        # whereas non-ASCII UTF-8 bytes (Vietnamese diacritics) split at non-ASCII boundaries into multi-byte subwords.
         def _fallback_encode(text):
             tokens = []
             for word in text.lower().strip().split():
@@ -33,11 +31,9 @@ def _get_bpe_encode():
                 if not clean:
                     continue
                 if clean.isascii():
-                    # Standard English/unaccented word: 1 token per <=7 chars, +1 for longer compound stems
                     n_sub = 1 if len(clean) <= 7 else 2
                     tokens.extend([1000 + i for i in range(n_sub)])
                 else:
-                    # Byte-level BPE splits around multi-byte UTF-8 diacritic vowels/consonants
                     non_ascii_count = sum(1 for ch in clean if not ch.isascii())
                     n_sub = 1 + non_ascii_count + (1 if len(clean) > 4 else 0)
                     tokens.extend([2000 + i for i in range(n_sub)])
@@ -67,7 +63,6 @@ def _token_stats_for_texts(texts, encode_fn):
         char_counts.append(n_chars)
         utf8_byte_counts.append(n_bytes)
         fertilities.append(n_tokens / n_words)
-        # Account for SOT and EOT tokens in CLIP's 77 context window (max 75 content tokens)
         if n_tokens + 2 > CLIP_CONTEXT_LENGTH:
             truncated += 1
 
@@ -139,14 +134,12 @@ def analyze_bpe_tokenization(output_path=None):
         )
         per_class_rows.append(row)
 
-    # Remove bulky per_item_tokens from top-level summary dicts after building per_class_rows
     for cond_name in conditions:
         p_tok = np.asarray(prompt_stats[cond_name].pop("per_item_tokens"), dtype=np.float64)
         l_tok = np.asarray(label_stats[cond_name].pop("per_item_tokens"), dtype=np.float64)
         prompt_stats[cond_name]["mean_ratio_vs_en_baseline"] = float((p_tok / en_p_tokens).mean())
         label_stats[cond_name]["mean_ratio_vs_en_baseline"] = float((l_tok / en_l_tokens).mean())
 
-    # Also check probing task captions
     sample_examples = [
         {"task": "counting", "color": "red", "shape": "circle", "captions": [f"a drawing of {w} red circle{'s' if i else ''}." for i, w in enumerate(("one", "two", "three", "four", "five", "six"))]},
         {"task": "spatial", "objects": [{"color": "red", "shape": "circle"}, {"color": "blue", "shape": "square"}], "captions": [f"a drawing of a red circle {r} a blue square." for r in ("to the left of", "to the right of", "above", "below")]},
@@ -177,4 +170,3 @@ def analyze_bpe_tokenization(output_path=None):
     if output_path is not None:
         write_json(Path(output_path), result)
     return result
-

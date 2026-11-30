@@ -1,4 +1,4 @@
-"""Pre-registered prompt templates for standard classification (31-condition matrix + 7-template suite) and probing (P3.1)."""
+"""Fixed prompt templates for classification and probing tasks."""
 
 from collections import OrderedDict
 
@@ -14,12 +14,7 @@ def load_study_config():
 
 
 def build_n4_and_d4_templates(dataset_name, class_names, study_cfg=None):
-    """Build the exact P3.1 31-condition template families (`N1..N4` for all 5 datasets + `D1..D4` for CIFAR-100).
-
-    For DTD, keeps the ` texture` suffix consistent across `N1..N4` so `N1_photo` matches
-    the frozen DTD baseline (`a photo of a {label} texture.`).
-    For CIFAR-100, `D1..D4` append `, a type of {category}.` using the official 20 coarse groups.
-    """
+    """Build the exact 31-condition template families (`N1..N4` for all 5 datasets + `D1..D4` for CIFAR-100)."""
     cfg = study_cfg or load_study_config()
     if dataset_name not in cfg["datasets"]:
         raise ValueError(f"Unknown dataset {dataset_name!r}; expected one of {list(cfg['datasets'])}.")
@@ -45,10 +40,7 @@ def build_n4_and_d4_templates(dataset_name, class_names, study_cfg=None):
 
 
 def build_dataset_templates(dataset_name, class_names, study_cfg=None):
-    """Return an OrderedDict of {template_id: [prompt_per_class]} for a standard dataset.
-
-    Guaranteed that T0_baseline (and N1_photo) matches the exact prompt formatting of `vlm_probe/evaluate.py`.
-    """
+    """Return an OrderedDict of {template_id: [prompt_per_class]} for a standard dataset."""
     cfg = study_cfg or load_study_config()
     if dataset_name not in cfg["datasets"]:
         raise ValueError(f"Unknown dataset {dataset_name!r}; expected one of {list(cfg['datasets'])}.")

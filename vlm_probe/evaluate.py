@@ -142,7 +142,6 @@ def evaluate(root, output, config, manifest):
             scores = image_features @ text_features.T
             if not torch.isfinite(scores).all():
                 raise RuntimeError("Non-finite cosine scores.")
-            # torch.argmax resolves exact ties to the lowest class index.
             predicted = scores.argmax(dim=1)
             top_two = scores.topk(2, dim=1).values
             batch_predictions = predicted.cpu().tolist()

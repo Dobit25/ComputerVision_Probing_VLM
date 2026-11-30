@@ -1,9 +1,4 @@
-"""Independent second-reviewer (R2) package export, validation, freeze, and IAA analysis for Set B.
-
-Never modifies R1's frozen review (reviews/human_review_final_v1/) or original v2 blanks
-(reviews/human_review_v2/). Replays sensitivity on the R1 ∩ R2 consensus subset using frozen
-scores without any new CLIP inference.
-"""
+"""Second-reviewer (R2) package, validation, freeze and agreement analysis for Set B."""
 from __future__ import annotations
 
 import argparse
@@ -32,9 +27,9 @@ OUTPUT = ROOT / 'results/human_review_iaa_set_b_v1'
 R1_FINAL = ROOT / 'reviews/human_review_final_v1/confirmation_100_R1.csv'
 R1_FREEZE = ROOT / 'reviews/human_review_final_v1/freeze.json'
 BLANK_TEMPLATE = ROOT / 'reviews/human_review_v2/confirmation_100_blank.csv'
-MAPPING_FILE = ROOT / 'results/human_review_followup_v1/blind_source_mapping.json'
+MAPPING_FILE = ROOT / 'reviews/human_review_v2/blind_source_mapping.json'
 SELECTED_FILE = ROOT / 'results/natural_confirmation_selection_v1/selected.json'
-REGION = ROOT / 'results/full_natural_regions_confirmation_review_v2'
+REGION = ROOT / 'results/full_natural_regions_confirmation_v1'
 HOLISTIC = ROOT / 'results/full_natural_confirmation_v1'
 
 IAA_FIELDS = (
@@ -279,7 +274,6 @@ def freeze_r2(review_path):
     shutil.copyfile(src, history / 'received_confirmation_100_R2.csv')
     dest = META / 'confirmation_100_R2.csv'
     rows = normalize_sheet(src, dest, 'images')
-    # Re-run strict R2 checks (especially distinct reviewer_id != R1).
     info = validate_r2_rows(rows, blanks)
     record = {
         'status': 'frozen',

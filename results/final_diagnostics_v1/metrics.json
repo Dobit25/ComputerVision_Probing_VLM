@@ -691,7 +691,7 @@
     },
     "n_images": 10000
   },
-  "cross_checks_evidence_matrix_1117": {
+  "cross_checks_evidence_matrix": {
     "counting_confusion": true,
     "counting_correct": true,
     "counting_mae": true,

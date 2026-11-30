@@ -4,8 +4,8 @@
   "new_inference_in_audit": false,
   "protocol_committed_before_inference": true,
   "parity_max_abs_diff": {
-    "B": 2.384185791015625e-07,
-    "A": 3.2782554626464844e-07
+    "B": 1.1920928955078125e-07,
+    "A": 1.7881393432617188e-07
   },
   "primary_comparison": {
     "set": "B",

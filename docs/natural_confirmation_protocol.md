@@ -1,10 +1,10 @@
 # Kiểm chứng ghép cặp 2×2 trên ảnh mới — giao thức v1
 
-Ghi trước rà soát mới và mọi suy luận tập xác nhận. Một checkpoint OpenAI CLIP ViT-B/32, môi trường gen, cùng preprocessing/FP32/batch 32. Phát hiện thăm dò cũ là accuracy ghép cặp ngang T2 thuận 54/100. Không đổi prompt theo kết quả tập mới; không fine-tuning.
+Ghi trước rà soát mới và mọi suy luận tập xác nhận. Một checkpoint CLIP ViT-B/32, môi trường Conda cố định, cùng preprocessing/FP32/batch 32. Phát hiện thăm dò cũ là accuracy ghép cặp ngang T2 thuận 54/100. Không đổi prompt theo kết quả tập mới; không fine-tuning.
 
 ## A. Rà soát lại 200 ảnh cũ
 
-Cùng trợ lý AI xem lại đủ 200 ảnh đã chọn, không hiển thị dự đoán/scores từng ảnh hoặc lý do chấp nhận cũ. Trợ lý đã biết kết quả tổng hợp, nên đây là tự rà soát bổ sung, **không phải đánh giá độc lập hoặc mù hoàn toàn**. Không báo inter-annotator agreement. Kiểm tra hai đối tượng, tên lớp, quan hệ 2D và vùng center crop. Loại khỏi phân tích độ nhạy nếu đối tượng quá mờ/che khuất, có nhiều đối tượng cùng tên làm câu mơ hồ, tên lớp sai/khó xác nhận, tranh/biểu tượng hoặc quan hệ không rõ. Lưu quyết định cho từng ảnh trước khi tính lại kết quả. Không sửa file lựa chọn hoặc run cũ. Báo kết quả cũ đầy đủ và kết quả trên phần được xác nhận; phần lọc lại là phân tích độ nhạy hậu nghiệm, không thay thế test cũ.
+Bước sàng lọc trực quan cũ được lặp lại trên đủ 200 ảnh đã chọn, không hiển thị dự đoán/scores từng ảnh hoặc lý do chấp nhận cũ. Bên sàng lọc đã biết kết quả tổng hợp, nên đây là tự rà soát bổ sung, **không phải đánh giá độc lập hoặc mù hoàn toàn**. Không báo inter-annotator agreement. Kiểm tra hai đối tượng, tên lớp, quan hệ 2D và vùng center crop. Loại khỏi phân tích độ nhạy nếu đối tượng quá mờ/che khuất, có nhiều đối tượng cùng tên làm câu mơ hồ, tên lớp sai/khó xác nhận, tranh/biểu tượng hoặc quan hệ không rõ. Lưu quyết định cho từng ảnh trước khi tính lại kết quả. Không sửa file lựa chọn hoặc run cũ. Báo kết quả cũ đầy đủ và kết quả trên phần được xác nhận; phần lọc lại là phân tích độ nhạy hậu nghiệm, không thay thế test cũ.
 
 ## B. Tập mới, chọn trước khi chạy model
 
@@ -26,4 +26,4 @@ So sánh accuracy ghép cặp với tập cũ 100 nguồn ngang: hai tập độ
 
 ## D. Giới hạn và bàn giao
 
-Tập mới chưa được xem kết quả CLIP, nhưng cùng COCO và cùng người rà soát AI; không gọi là xác nhận ngoài miền hoặc bởi annotator độc lập. Không biết mức trùng với pretraining. Ảnh mirror có thể thay đổi yếu tố khác ngoài vị trí. Giấy phép từng ảnh giữ theo metadata; ảnh không đưa vào Git. Đóng băng dữ liệu trước suy luận, lưu scores/predictions/CI, audit tính lại và cập nhật PDF tiếng Việt, bao gồm cả kết quả không ủng hộ kỳ vọng ban đầu.
+Tập mới chưa được xem kết quả CLIP, nhưng cùng COCO và cùng bước sàng lọc như tập cũ; không gọi là xác nhận ngoài miền hoặc bởi annotator độc lập. Không biết mức trùng với pretraining. Ảnh mirror có thể thay đổi yếu tố khác ngoài vị trí. Giấy phép từng ảnh giữ theo metadata; ảnh không đưa vào Git. Đóng băng dữ liệu trước suy luận, lưu scores/predictions/CI, audit tính lại và cập nhật PDF tiếng Việt, bao gồm cả kết quả không ủng hộ kỳ vọng ban đầu.

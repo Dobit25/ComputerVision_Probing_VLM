@@ -1,0 +1,19 @@
+{
+  "run": "results/full_prompt_food101_v1",
+  "artifact_integrity_verified": true,
+  "manifest_sha256": "567ed5e985478c66ec8a418880ec17a9ac4b7437c19015d21dbe7ef1a3a973ec",
+  "metrics_recomputed": true,
+  "n": 25250,
+  "baseline_predictions_identical": true,
+  "baseline_target_cosine_max_abs_difference": 2.086162567138672e-07,
+  "text_embedding_ensemble_construction_recomputed": true,
+  "limitation": null,
+  "legacy_config_protocol_note": null,
+  "derived_sha256": {
+    "classes.json": "162af7bd2f359390c027bc157514d645641fb139ab02ec6e219de39fc66871c7",
+    "diagnostics.json": "a7a3fe6d85dd51290a4bbd683eef65143a95f08649c22839a6533c487954b66b",
+    "per_class.csv": "a8fa7bc3725c89f6a617958f6bfe9b072bb3f82b670a5fda5c7e663e2e29f248",
+    "predictions.csv": "bd09cc961dd93d12082d6c44a7acdbebf208d2848dfb953e0a591842d9152bb3",
+    "samples.json": "11c4e82abefda3905a95d4e78532fbec60a2222d44e38f189fb38fcb6e94c6a7"
+  }
+}

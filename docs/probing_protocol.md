@@ -1,6 +1,6 @@
 # Core probing v1 — chốt trước khi chạy suy luận
 
-Phạm vi: **một checkpoint OpenAI CLIP ViT-B/32**, frozen, FP32/QuickGELU, môi trường `gen`. Không fine-tune hoặc chọn prompt theo test accuracy. Các bài dưới đây được nhóm tự thiết kế để kiểm tra có hệ thống; **không phải bản tái lập CountBench, ARO hay NegBench**.
+Phạm vi: **một checkpoint CLIP ViT-B/32**, frozen, FP32/QuickGELU, môi trường Conda cố định. Không fine-tune hoặc chọn prompt theo test accuracy. Các bài dưới đây được nhóm tự thiết kế để kiểm tra có hệ thống; **không phải bản tái lập CountBench, ARO hay NegBench**.
 
 Các công trình [Teaching CLIP to Count to Ten](https://openaccess.thecvf.com/content/ICCV2023/papers/Paiss_Teaching_CLIP_to_Count_to_Ten_ICCV_2023_paper.pdf), [ARO/bag-of-words](https://arxiv.org/abs/2210.01936) và [NegBench](https://arxiv.org/abs/2501.09425) là cơ sở lựa chọn câu hỏi kiểm tra. Kết quả của chúng không được dùng làm số đo của dự án này.
 

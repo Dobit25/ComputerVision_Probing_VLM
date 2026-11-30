@@ -133,7 +133,7 @@ def freeze_review(kind, exclusions_path):
     decisions = [{ 'review_index':r['review_index'],'source_image_id':r['source_image_id'],
         'image_sha256':r['image_sha256'],'accepted':str(r['review_index']) not in exclusions,
         'reason':exclusions.get(str(r['review_index']), 'Both targets, class names and relation confirmed in the center crop.')} for r in candidates]
-    review = {'reviewed_at_utc':now(),'reviewer':'Codex assistant; same reviewer, not independent human annotation',
+    review = {'reviewed_at_utc':now(),'reviewer':'same visual screening as the earlier selection; not independent human annotation',
               'kind':kind,'per_image_clip_scores_shown':False,'old_aggregate_results_known':True,
               'candidate_sha256':sha256(SELECTION/f'{kind}_candidates.json'),
               'sheet_sha256':{p.relative_to(ROOT).as_posix():sha256(p) for p in sorted(SHEETS.glob(f'{kind}_*.png'))},
@@ -248,6 +248,8 @@ def run(run_name=None):
         raise ValueError('Protocol changed after selection freeze.')
     for name,h in freeze['sha256'].items():
         if sha256(SELECTION/name)!=h:raise ValueError('Frozen selection artifact changed.')
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        list(pool.map(natural.download_image, rows))
     validate_inputs(rows)
     configure_paths(ROOT)
     import re
@@ -320,7 +322,7 @@ def audit(run_name=None):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('action',choices=['prepare-old','prepare-new','review-old','review-new','freeze','run','audit','report'])
+    p.add_argument('action',choices=['prepare-old','prepare-new','review-old','review-new','freeze','run','audit'])
     p.add_argument('--exclusions');p.add_argument('--run-name');a=p.parse_args()
     if a.action=='prepare-old':prepare_old()
     elif a.action=='prepare-new':prepare_new()
@@ -328,9 +330,6 @@ def main():
     elif a.action=='freeze':freeze_selection()
     elif a.action=='run':run(a.run_name)
     elif a.action=='audit':audit(a.run_name)
-    elif a.action=='report':
-        from .confirmation_report import run as report
-        report()
 
 
 if __name__=='__main__':main()

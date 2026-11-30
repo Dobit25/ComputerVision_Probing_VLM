@@ -1,4 +1,4 @@
-"""Auditable extension artifacts and non-mutating legacy-run review (NumPy only)."""
+"""Audits for prompt, mitigation and region runs (NumPy only)."""
 import argparse
 import csv
 import hashlib
@@ -14,13 +14,12 @@ from .prompt_study.metrics import (summarize_template_suite, logit_average_ensem
                                   probability_average_ensemble)
 
 PROTOCOL = ROOT / 'docs/integration_protocol_v2.md'
-REVIEW = ROOT / 'results/review_hieu_v2'
+REVIEW = ROOT / 'results/extension_audits'
 
 
 def begin_extension(stage, config_path, inputs=(), smoke=False, run_name=None):
     from .depth.common import begin
     out, cfg, manifest = begin(stage, smoke, inputs=[config_path, PROTOCOL, *inputs], run_name=run_name)
-    # Preserve the model/evaluation defaults separately; bind the actual study design.
     write_json(out / 'evaluation_config.json', cfg)
     write_json(out / 'study_config.json', read_json(config_path))
     (out / 'protocol.md').write_bytes(PROTOCOL.read_bytes())
@@ -96,8 +95,6 @@ def verify_manifest(directory):
         for name, h in m['source_sha256'].items():
             if hashlib.sha256(z.read(name)).hexdigest() != h: raise ValueError('Archived source hash')
         for name, h in m.get('input_sha256', {}).items():
-            # A later amendment may change the working protocol. Audit the bytes
-            # actually frozen with this run; data not archived must still match.
             if name in z.namelist():
                 if hashlib.sha256(z.read(name)).hexdigest() != h: raise ValueError(f'Archived input hash: {name}')
             elif sha256(ROOT / name) != h: raise ValueError(f'Input hash: {name}')
@@ -119,7 +116,6 @@ def close_enough(actual, expected, path='metrics'):
 def audit_classification(directory, manifest, output):
     vi = manifest['stage'] == 'vietnamese_cifar100'
     dataset = 'cifar100' if vi else manifest['dataset']
-    # Legacy snapshot did not include extension configs: validate pinned input bytes.
     config_path = ROOT / ('configs/vietnamese_study_v1.json' if vi else 'configs/prompt_study_v1.json')
     cfg = read_json(directory / 'study_config.json') if (directory / 'study_config.json').exists() else read_json(config_path)
     if not (directory / 'study_config.json').exists():

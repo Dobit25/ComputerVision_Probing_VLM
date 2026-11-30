@@ -4,7 +4,10 @@
   "correct": 3921,
   "top1_accuracy": 0.6376646609204749,
   "top1_accuracy_percent": 63.76646609204749,
-  "evaluation_seconds": 71.38819019999937,
-  "images_per_second": 86.13469514737822,
-  "peak_cuda_memory_allocated_bytes": 902132224
+  "mean_per_class_accuracy": 0.6423377621622877,
+  "mean_per_class_accuracy_percent": 64.23377621622878,
+  "classes_with_support": 102,
+  "evaluation_seconds": 169.9870744999498,
+  "images_per_second": 36.17333857935072,
+  "peak_cuda_memory_allocated_bytes": 902803968
 }

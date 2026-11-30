@@ -39,7 +39,7 @@
         809,
         212
       ],
-      "mean_signed_margin": -0.003200382801393668,
+      "mean_signed_margin": -0.003200385119352076,
       "control_accuracy_percent": 96.94444444444444,
       "accuracy_given_control_correct_percent": 27.507163323782237,
       "blank_prediction_agreement_percent": 23.819444444444443,
@@ -94,7 +94,7 @@
         276,
         73
       ],
-      "mean_signed_margin": -0.003238123406966527,
+      "mean_signed_margin": -0.003238122723996639,
       "control_accuracy_percent": 96.875,
       "accuracy_given_control_correct_percent": 27.526881720430108,
       "blank_prediction_agreement_percent": 23.541666666666668,
@@ -149,7 +149,7 @@
         279,
         59
       ],
-      "mean_signed_margin": -0.0030907456452647845,
+      "mean_signed_margin": -0.0030907482529679933,
       "control_accuracy_percent": 97.08333333333333,
       "accuracy_given_control_correct_percent": 27.467811158798284,
       "blank_prediction_agreement_percent": 21.875,
@@ -204,7 +204,7 @@
         254,
         80
       ],
-      "mean_signed_margin": -0.003272279351949692,
+      "mean_signed_margin": -0.0032722843810915948,
       "control_accuracy_percent": 96.875,
       "accuracy_given_control_correct_percent": 27.526881720430108,
       "blank_prediction_agreement_percent": 26.041666666666668,
@@ -259,7 +259,7 @@
         200,
         815
       ],
-      "mean_signed_margin": -0.003328329510986805,
+      "mean_signed_margin": -0.003328332532611158,
       "control_accuracy_percent": 96.94444444444444,
       "accuracy_given_control_correct_percent": 25.787965616045845,
       "blank_prediction_agreement_percent": 25.0,
@@ -314,7 +314,7 @@
         71,
         278
       ],
-      "mean_signed_margin": -0.0033143265172839165,
+      "mean_signed_margin": -0.0033143334711591404,
       "control_accuracy_percent": 96.875,
       "accuracy_given_control_correct_percent": 25.806451612903224,
       "blank_prediction_agreement_percent": 23.541666666666668,
@@ -369,7 +369,7 @@
         62,
         276
       ],
-      "mean_signed_margin": -0.003388394849995772,
+      "mean_signed_margin": -0.003388398389021556,
       "control_accuracy_percent": 97.08333333333333,
       "accuracy_given_control_correct_percent": 25.536480686695278,
       "blank_prediction_agreement_percent": 26.25,
@@ -424,7 +424,7 @@
         67,
         261
       ],
-      "mean_signed_margin": -0.0032822671656807263,
+      "mean_signed_margin": -0.0032822657376527786,
       "control_accuracy_percent": 96.875,
       "accuracy_given_control_correct_percent": 26.021505376344084,
       "blank_prediction_agreement_percent": 25.208333333333332,
@@ -479,7 +479,7 @@
         1129,
         144
       ],
-      "mean_signed_margin": -0.0038566001794404455,
+      "mean_signed_margin": -0.0038566000552641023,
       "control_accuracy_percent": 96.94444444444444,
       "accuracy_given_control_correct_percent": 24.785100286532952,
       "blank_prediction_agreement_percent": 48.26388888888889,
@@ -534,7 +534,7 @@
         364,
         48
       ],
-      "mean_signed_margin": -0.003956908670564492,
+      "mean_signed_margin": -0.003956907118360202,
       "control_accuracy_percent": 96.875,
       "accuracy_given_control_correct_percent": 24.946236559139784,
       "blank_prediction_agreement_percent": 50.83333333333333,
@@ -589,7 +589,7 @@
         393,
         38
       ],
-      "mean_signed_margin": -0.003943516810735067,
+      "mean_signed_margin": -0.00394351842502753,
       "control_accuracy_percent": 97.08333333333333,
       "accuracy_given_control_correct_percent": 24.678111587982833,
       "blank_prediction_agreement_percent": 45.0,
@@ -644,7 +644,7 @@
         372,
         58
       ],
-      "mean_signed_margin": -0.003669375057021777,
+      "mean_signed_margin": -0.0036693746224045753,
       "control_accuracy_percent": 96.875,
       "accuracy_given_control_correct_percent": 24.731182795698924,
       "blank_prediction_agreement_percent": 48.95833333333333,
@@ -699,7 +699,7 @@
         130,
         1104
       ],
-      "mean_signed_margin": -0.00375867270761066,
+      "mean_signed_margin": -0.0037586716935038567,
       "control_accuracy_percent": 96.94444444444444,
       "accuracy_given_control_correct_percent": 24.856733524355302,
       "blank_prediction_agreement_percent": 40.90277777777778,
@@ -754,7 +754,7 @@
         38,
         386
       ],
-      "mean_signed_margin": -0.003867856226861477,
+      "mean_signed_margin": -0.0038678520048658054,
       "control_accuracy_percent": 96.875,
       "accuracy_given_control_correct_percent": 25.376344086021508,
       "blank_prediction_agreement_percent": 38.958333333333336,
@@ -809,7 +809,7 @@
         52,
         367
       ],
-      "mean_signed_margin": -0.0037024663140376407,
+      "mean_signed_margin": -0.003702463520069917,
       "control_accuracy_percent": 97.08333333333333,
       "accuracy_given_control_correct_percent": 24.892703862660944,
       "blank_prediction_agreement_percent": 44.166666666666664,
@@ -864,7 +864,7 @@
         40,
         351
       ],
-      "mean_signed_margin": -0.0037056955819328627,
+      "mean_signed_margin": -0.0037056995555758477,
       "control_accuracy_percent": 96.875,
       "accuracy_given_control_correct_percent": 24.301075268817204,
       "blank_prediction_agreement_percent": 39.58333333333333,
@@ -919,7 +919,7 @@
         805,
         113
       ],
-      "mean_signed_margin": -0.00338302877628141,
+      "mean_signed_margin": -0.0033830252786477407,
       "control_accuracy_percent": 96.94444444444444,
       "accuracy_given_control_correct_percent": 24.856733524355302,
       "blank_prediction_agreement_percent": 27.430555555555557,
@@ -974,7 +974,7 @@
         288,
         40
       ],
-      "mean_signed_margin": -0.003515181504189968,
+      "mean_signed_margin": -0.003515175854166349,
       "control_accuracy_percent": 96.875,
       "accuracy_given_control_correct_percent": 24.946236559139784,
       "blank_prediction_agreement_percent": 31.458333333333332,
@@ -1029,7 +1029,7 @@
         273,
         27
       ],
-      "mean_signed_margin": -0.003240921658774217,
+      "mean_signed_margin": -0.0032409186164538066,
       "control_accuracy_percent": 97.08333333333333,
       "accuracy_given_control_correct_percent": 24.463519313304722,
       "blank_prediction_agreement_percent": 24.166666666666668,
@@ -1084,7 +1084,7 @@
         244,
         46
       ],
-      "mean_signed_margin": -0.003392983165880044,
+      "mean_signed_margin": -0.0033929813653230667,
       "control_accuracy_percent": 96.875,
       "accuracy_given_control_correct_percent": 25.161290322580644,
       "blank_prediction_agreement_percent": 26.666666666666668,
@@ -1139,7 +1139,7 @@
         108,
         824
       ],
-      "mean_signed_margin": -0.0035368250889910593,
+      "mean_signed_margin": -0.0035368246957659722,
       "control_accuracy_percent": 96.94444444444444,
       "accuracy_given_control_correct_percent": 23.42406876790831,
       "blank_prediction_agreement_percent": 19.86111111111111,
@@ -1194,7 +1194,7 @@
         47,
         296
       ],
-      "mean_signed_margin": -0.0034771396468083063,
+      "mean_signed_margin": -0.003477136418223381,
       "control_accuracy_percent": 96.875,
       "accuracy_given_control_correct_percent": 22.58064516129032,
       "blank_prediction_agreement_percent": 19.583333333333332,
@@ -1249,7 +1249,7 @@
         25,
         289
       ],
-      "mean_signed_margin": -0.0036220482861002287,
+      "mean_signed_margin": -0.003622047354777654,
       "control_accuracy_percent": 97.08333333333333,
       "accuracy_given_control_correct_percent": 24.678111587982833,
       "blank_prediction_agreement_percent": 18.75,
@@ -1304,7 +1304,7 @@
         36,
         239
       ],
-      "mean_signed_margin": -0.003511287334064643,
+      "mean_signed_margin": -0.0035112903142968813,
       "control_accuracy_percent": 96.875,
       "accuracy_given_control_correct_percent": 23.010752688172044,
       "blank_prediction_agreement_percent": 21.25,

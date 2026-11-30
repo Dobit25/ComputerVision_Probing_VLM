@@ -107,7 +107,6 @@ def validate_scenes(rows):
             if not (radius <= x <= 224 - radius and radius <= y <= 224 - radius):
                 raise ValueError("Object clipped by canvas.")
         for a, b in permutations(objects, 2):
-            # Non-overlapping bounding boxes imply no shape overlap.
             if abs(a["x"] - b["x"]) < a["radius"] + b["radius"] and abs(a["y"] - b["y"]) < a["radius"] + b["radius"]:
                 raise ValueError("Overlapping objects.")
         if row["task"] == "counting" and len(objects) != row["target"] + 1:
@@ -155,7 +154,6 @@ def materialize(root, seed=14):
         identity = hashlib.sha256(json.dumps(scene, sort_keys=True).encode()).hexdigest()
         path = folder / f"{identity}.png"
         image = render(row)
-        # Always render anew: source bytes cannot silently reuse a modified local PNG.
         image.save(path)
         row["image_path"] = path.relative_to(root).as_posix()
         row["image_sha256"] = sha256(path)

@@ -141,5 +141,5 @@ def run(smoke=False, run_name=None):
     if len(images) != cfg['spatial']['expected_images'] or len({r['image_sha256'] for r in images}) != len(images):
         raise ValueError('Unexpected scene count or duplicate images.')
     if smoke:
-        images = images[:36]  # Three complete groups, not an incomplete intervention group.
+        images = images[:36]
     evaluate(out, cfg, manifest, images, 'drawing')

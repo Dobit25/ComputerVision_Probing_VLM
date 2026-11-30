@@ -68,7 +68,6 @@ def run(smoke=False, run_name=None):
     if labels != bundle.targets[:n] or [r['sample_id'] for r in samples] != bundle.sample_ids[:n]:
         raise ValueError('Dataset sample identity changed.')
     prompts, token_info, permutations = category_prompts(classes, cfg, engine.adapter.tokenizer)
-    # Persist all texts and mappings before any new image predictions.
     write_json(out / 'prompts.json', prompts)
     write_json(out / 'neutral_token_matching.json', token_info)
     write_json(out / 'shuffle_permutations.json', permutations)

@@ -52,7 +52,7 @@ class ConfirmationTests(unittest.TestCase):
         old=ROOT/'results/full_depth_natural_v1'
         with np.load(old/'scores.npz',allow_pickle=False) as z:scores=z['scores']
         m,_=paired_metrics(read_json(old/'trials.json'),scores,self.cfg)
-        ref=read_json(ROOT/'reports/probing_depth_v1/exploratory_pair_metrics.json')['natural']
+        ref=read_json(ROOT/'tests/fixtures/exploratory_pair_metrics.json')['natural']
         for key,v in m.items():
             self.assertAlmostEqual(v['accuracy_percent'],ref[key+'_horizontal']['assignment_accuracy_percent'])
             self.assertAlmostEqual(v['two_way_accuracy_percent'],ref[key+'_horizontal']['two_way_accuracy_percent'])

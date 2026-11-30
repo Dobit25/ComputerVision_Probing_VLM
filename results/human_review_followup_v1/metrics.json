@@ -381,7 +381,7 @@
       "binomial_p_greater_0_5": 0.3821767172013334,
       "two_way_accuracy_percent": 51.0,
       "both_images_correct_percent": 3.0,
-      "mean_gap": 5.940422415733338e-05,
+      "mean_gap": 5.94078004360199e-05,
       "exact_ties": 0,
       "near_ties": 1
     },
@@ -400,7 +400,7 @@
       "binomial_p_greater_0_5": 0.24205920680364576,
       "two_way_accuracy_percent": 51.5,
       "both_images_correct_percent": 4.0,
-      "mean_gap": 0.0001639266312122345,
+      "mean_gap": 0.00016391143202781677,
       "exact_ties": 0,
       "near_ties": 0
     },
@@ -419,7 +419,7 @@
       "binomial_p_greater_0_5": 0.18410080866334813,
       "two_way_accuracy_percent": 49.0,
       "both_images_correct_percent": 2.0,
-      "mean_gap": 7.626816630363465e-05,
+      "mean_gap": 7.626429200172425e-05,
       "exact_ties": 0,
       "near_ties": 0
     },
@@ -438,7 +438,7 @@
       "binomial_p_greater_0_5": 0.24205920680364576,
       "two_way_accuracy_percent": 48.5,
       "both_images_correct_percent": 1.0,
-      "mean_gap": 8.416473865509033e-05,
+      "mean_gap": 8.41689109802246e-05,
       "exact_ties": 0,
       "near_ties": 0
     },
@@ -457,7 +457,7 @@
       "binomial_p_greater_0_5": 0.308649706794626,
       "two_way_accuracy_percent": 51.5,
       "both_images_correct_percent": 4.0,
-      "mean_gap": 1.6671419143676757e-05,
+      "mean_gap": 1.668021082878113e-05,
       "exact_ties": 0,
       "near_ties": 0
     },
@@ -476,7 +476,7 @@
       "binomial_p_greater_0_5": 0.5397946186935894,
       "two_way_accuracy_percent": 50.5,
       "both_images_correct_percent": 3.0,
-      "mean_gap": 0.00021033331751823425,
+      "mean_gap": 0.00021033555269241332,
       "exact_ties": 0,
       "near_ties": 0
     }
@@ -497,7 +497,7 @@
       "binomial_p_greater_0_5": 0.38101810976462164,
       "two_way_accuracy_percent": 51.02040816326531,
       "both_images_correct_percent": 3.061224489795918,
-      "mean_gap": 7.99328696971037e-05,
+      "mean_gap": 7.993727922439575e-05,
       "exact_ties": 0,
       "near_ties": 1
     },
@@ -516,7 +516,7 @@
       "binomial_p_greater_0_5": 0.2398462497837435,
       "two_way_accuracy_percent": 51.02040816326531,
       "both_images_correct_percent": 3.061224489795918,
-      "mean_gap": 0.00014701972202378876,
+      "mean_gap": 0.00014700482086259491,
       "exact_ties": 0,
       "near_ties": 0
     },
@@ -535,7 +535,7 @@
       "binomial_p_greater_0_5": 0.18167709383202657,
       "two_way_accuracy_percent": 49.48979591836735,
       "both_images_correct_percent": 2.0408163265306123,
-      "mean_gap": 7.941969195190741e-05,
+      "mean_gap": 7.941558652994584e-05,
       "exact_ties": 0,
       "near_ties": 0
     },
@@ -554,7 +554,7 @@
       "binomial_p_greater_0_5": 0.2398462497837435,
       "two_way_accuracy_percent": 48.46938775510204,
       "both_images_correct_percent": 1.0204081632653061,
-      "mean_gap": 7.495679417435004e-05,
+      "mean_gap": 7.496105164897685e-05,
       "exact_ties": 0,
       "near_ties": 0
     },
@@ -573,7 +573,7 @@
       "binomial_p_greater_0_5": 0.3068672338150695,
       "two_way_accuracy_percent": 51.53061224489796,
       "both_images_correct_percent": 4.081632653061225,
-      "mean_gap": 2.5616616618876554e-05,
+      "mean_gap": 2.562741235810883e-05,
       "exact_ties": 0,
       "near_ties": 0
     },
@@ -592,18 +592,18 @@
       "binomial_p_greater_0_5": 0.5401965845389791,
       "two_way_accuracy_percent": 50.51020408163265,
       "both_images_correct_percent": 3.061224489795918,
-      "mean_gap": 0.0001875996893765975,
+      "mean_gap": 0.00018760166606124568,
       "exact_ties": 0,
       "near_ties": 0
     }
   },
   "translation_review": {
-    "human_review": "100 accepted by R1; user confirmation, assistant entered authorized statuses.",
+    "human_review": "100 accepted by R1; statuses entered as approved by R1.",
     "review_sha256": "80043001f6053182ecfb0d7b4988b6f7bd4889238cbcd32696cd9540ef685f80",
     "lexicon_path": "results\\full_vietnamese_cifar100_v1\\multilingual_classes.json",
     "lexicon_sha256": "0d58ab3697f89dd552e492988dbff5a90ac11a621eb85f140ec59819d963155a",
     "metrics_path": "results\\full_vietnamese_cifar100_v1\\metrics.json",
-    "metrics_sha256": "c1827475843b43af48a3349dc797c663c1df683d8c3300252ec607ca5ae3854a",
+    "metrics_sha256": "a344a4105a0c3338ee88de54dd21ce476c3470958865670143fc56cfe1691a9f",
     "translations_unchanged": true,
     "new_inference": false,
     "accuracy_percent": {

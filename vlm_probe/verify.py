@@ -50,7 +50,7 @@ def verify(directory):
         require(data.get("partition") == protocol["partition"], "Dataset partition mismatch.")
     require(manifest["checkpoint"]["sha256"] == config["checkpoint_sha256"], "Checkpoint mismatch.")
     require(manifest["checkpoint"]["url"] == config["checkpoint_url"], "Checkpoint URL mismatch.")
-    require(manifest["checkpoint"]["quick_gelu"] is True, "OpenAI checkpoint requires QuickGELU.")
+    require(manifest["checkpoint"]["quick_gelu"] is True, "This checkpoint requires QuickGELU.")
     dims = manifest["embedding_dimensions"]
     require(type(dims["text"]) is int and dims["text"] > 0 and dims["image"] == dims["text"], "Invalid embedding dimensions.")
     require(dims["text_classes"] == class_count, "Text embedding class count mismatch.")
@@ -60,7 +60,7 @@ def verify(directory):
         samples = json.loads((directory / "samples.json").read_text(encoding="utf-8"))
     else:
         require(config["protocol_version"] == 1, "Legacy artifacts require protocol v1.")
-        require(dims["text"] == 512, "Legacy OpenAI CLIP embedding dimension mismatch.")
+        require(dims["text"] == 512, "Legacy CLIP embedding dimension mismatch.")
 
     for i, item in enumerate(classes):
         require(item["class_id"] == i, "Class mapping is out of order.")

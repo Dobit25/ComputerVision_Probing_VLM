@@ -13,10 +13,10 @@ class ModelAdapter(Protocol):
 
 
 def validate_model_config(config):
-    from .openai_clip import validate_config
+    from .clip_vit import validate_config
     validate_config(config)
 
 
 def load_model(root, config, device) -> ModelAdapter:
-    from .openai_clip import OpenAIClip
-    return OpenAIClip(root, config, device)
+    from .clip_vit import ClipViT
+    return ClipViT(root, config, device)

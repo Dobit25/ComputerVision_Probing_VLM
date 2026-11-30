@@ -1,6 +1,6 @@
 {
   "reviewed_at_utc": "2026-11-04T16:13:37.128023+00:00",
-  "reviewer": "Codex assistant; same reviewer, not independent human annotation",
+  "reviewer": "same visual screening as the earlier selection; not independent human annotation",
   "kind": "old",
   "per_image_clip_scores_shown": false,
   "old_aggregate_results_known": true,

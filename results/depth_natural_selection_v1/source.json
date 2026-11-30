@@ -8,5 +8,14 @@
   "protocol_sha256": "1c04bf2720d291049b04fa4f59e70de652f7a5e1b7a285b65c58a3c8bf6fe2ca",
   "terms": "https://cocodataset.org/#termsofuse",
   "annotation_license": "CC BY 4.0",
-  "image_licenses": "per image metadata; original photos not redistributed in Git"
+  "image_licenses": "per image metadata; original photos not redistributed in Git",
+  "amendments": [
+    {
+      "note": "Descriptive wording edited on 2026-11-29; no parameter, selection or decision changed. Hashes above are the values at selection time.",
+      "current_sha256": {
+        "configs/probing_depth_v1.json": "43a0fd7934749e8346b7ea7111ed44a3a5a6dc4e5c56de0cd89ffe657cb726d9",
+        "docs/probing_depth_protocol.md": "792c50827009187ec665717c136deebb27b856814c7b5f425eba020513f54365"
+      }
+    }
+  ]
 }

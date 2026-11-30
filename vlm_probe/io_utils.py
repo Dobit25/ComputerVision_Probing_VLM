@@ -61,5 +61,3 @@ def configure_paths(root):
         path.mkdir(parents=True, exist_ok=True)
         os.environ[variable] = str(path)
     os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
-
-

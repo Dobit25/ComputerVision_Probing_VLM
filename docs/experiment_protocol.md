@@ -2,11 +2,11 @@
 
 Giao thức này được thống nhất trước khi chạy baseline. Cấu hình máy đọc được nằm tại [configs/clip_b32_cifar100.json](../configs/clip_b32_cifar100.json). Giao thức baseline đầu tiên được giữ nguyên khi refactor. Pipeline đã mở rộng sang dataset thứ hai theo [giao thức nhiều dataset](multi_dataset_protocol.md); các bài probing failure mode vẫn là công việc tiếp theo của Topic 14.
 
-Config v1 và kết quả baseline ban đầu được giữ nguyên. Code hiện tại dùng adapter và tạo artifact schema v2, bổ sung `samples.json` cùng thông tin kích thước động. Verifier đọc được cả kết quả cũ lẫn mới; xem [kiến trúc](architecture.md).
+Config v1 và kết quả baseline ban đầu được giữ nguyên. Code hiện tại dùng adapter và tạo artifact schema v2, bổ sung `samples.json` cùng thông tin kích thước động. Verifier đọc được cả kết quả cũ lẫn mới.
 
 ## Model và dữ liệu
 
-- Model: CLIP ViT-B/32, trọng số pretrained OpenAI. Dùng thư viện OpenCLIP làm implementation, bật QuickGELU để khớp checkpoint. Không cập nhật trọng số.
+- Model: CLIP ViT-B/32, trọng số gốc do nhóm tác giả CLIP công bố. Dùng thư viện OpenCLIP làm implementation, bật QuickGELU để khớp checkpoint. Không cập nhật trọng số.
 - Checkpoint chính thức: URL và SHA-256 cố định trong config. Pipeline xác minh hash trước khi tải trọng số vào model. Checkpoint này là TorchScript archive; việc đọc bằng `weights_only=False` chỉ diễn ra sau bước xác minh hash của tệp chính thức.
 - Dataset: CIFAR-100, 100 fine classes, test split có 10.000 ảnh (100 ảnh mỗi lớp). `torchvision` kiểm tra checksum dữ liệu. Archive tải về chứa cả train và test; pipeline chỉ đánh giá test. Do nguồn Toronto tải chậm trong lần thiết lập, config dùng mirror được PaddlePaddle sử dụng tại `dataset.bj.bcebos.com`. Archive phải khớp MD5 gốc `eb9058c3a382ffc7106e4002c42a8d85`; các tệp sau giải nén cũng được kiểm tra. URL nguồn gốc và URL tải thực tế đều được lưu. Có thể đổi `dataset_download_url` về URL Toronto trong config mà không thay đổi bộ dữ liệu.
 - Giữ nguyên thứ tự `dataset.classes` tương ứng ID 0–99. Chỉ thay dấu `_` trong tên lớp bằng dấu cách khi tạo prompt; lưu cả tên gốc, tên trong prompt và ID trong `classes.json`.
@@ -24,7 +24,7 @@ Không dùng nhãn test để huấn luyện hoặc chọn prompt. Nếu sau nà
 
 ## Cấu hình chạy và kiểm tra
 
-Mặc định dùng CUDA trong môi trường Conda `gen`, batch size 32, seed 0, 4 CPU threads và DataLoader không tạo tiến trình con (`num_workers=0`) để phù hợp Windows. FP32, TF32 tắt, deterministic algorithms bật, không shuffle, không bỏ batch cuối. Có thể đổi batch size hoặc dùng CPU bằng CLI; thay đổi được ghi vào config của lần chạy. Nếu CUDA không khả dụng, chương trình báo lỗi thay vì tự đổi thiết bị.
+Mặc định dùng CUDA trong môi trường Conda cố định, batch size 32, seed 0, 4 CPU threads và DataLoader không tạo tiến trình con (`num_workers=0`) để phù hợp Windows. FP32, TF32 tắt, deterministic algorithms bật, không shuffle, không bỏ batch cuối. Có thể đổi batch size hoặc dùng CPU bằng CLI; thay đổi được ghi vào config của lần chạy. Nếu CUDA không khả dụng, chương trình báo lỗi thay vì tự đổi thiết bị.
 
 Smoke test dùng **200 ảnh đầu tiên theo thứ tự test gốc**; chỉ kiểm tra kỹ thuật, không dùng để chọn cấu hình. Lớp không xuất hiện trong smoke có support 0 và accuracy để trống. Full test đánh giá toàn bộ 10.000 ảnh theo cùng thứ tự. Mọi lần chạy dùng đủ 100 nhãn ứng viên.
 
@@ -49,7 +49,7 @@ Mỗi lần chạy tạo một thư mục mới dưới `results/`, không ghi �
 
 Thư mục có trạng thái `failed` hoặc `running` không được dùng làm kết quả hoàn chỉnh. Lệnh kiểm tra artifact tính lại accuracy và các bảng đếm từ CSV, đối chiếu checksum và độ đầy đủ; không cần GPU. Seed và các tùy chọn deterministic giúp tái lập trên cùng hệ thống; không cam kết score giống từng bit giữa các phiên bản thư viện hoặc phần cứng khác nhau.
 
-Các phiên bản chính được ghim trong `requirements.txt`; snapshot trong mỗi lần chạy ghi thêm phiên bản thực tế của mọi gói trong `gen`. Snapshot có thể chứa gói phục vụ dự án khác, vì vậy không cài lại toàn bộ môi trường `gen` để chạy baseline. Nếu Git còn thay đổi chưa commit, dùng các hash mã nguồn trong manifest để nhận diện bản code đã chạy.
+Các phiên bản chính được ghim trong `requirements.txt`; snapshot trong mỗi lần chạy ghi thêm phiên bản thực tế của mọi gói trong môi trường. Snapshot có thể chứa gói phục vụ dự án khác, vì vậy không cài lại toàn bộ môi trường Conda cố định để chạy baseline. Nếu Git còn thay đổi chưa commit, dùng các hash mã nguồn trong manifest để nhận diện bản code đã chạy.
 
 ## Nguồn kỹ thuật
 

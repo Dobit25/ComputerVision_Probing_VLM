@@ -1,10 +1,10 @@
 """Oxford Flowers102: original tstid split, zero-based labels, source image IDs."""
 
 import hashlib
-import importlib.metadata
 import tarfile
 
 from . import DatasetBundle
+from ..assets import digest_stream
 from ..io_utils import inside_repo, sha256
 
 ORIGIN = "https://www.robots.ox.ac.uk/~vgg/data/flowers/102/"
@@ -17,6 +17,27 @@ FILES = {
 PROTOCOL = {"split": "test", "num_classes": 102, "num_samples": 6149,
             "namespace": "flowers102/test", "download_urls": [ORIGIN, MIRROR],
             "sample_id_pattern": r"flowers102/test/image_[0-9]{5}\.jpg"}
+CLASS_NAMES = [
+    "pink primrose", "hard-leaved pocket orchid", "canterbury bells", "sweet pea",
+    "english marigold", "tiger lily", "moon orchid", "bird of paradise", "monkshood",
+    "globe thistle", "snapdragon", "colt's foot", "king protea", "spear thistle", "yellow iris",
+    "globe-flower", "purple coneflower", "peruvian lily", "balloon flower", "giant white arum lily",
+    "fire lily", "pincushion flower", "fritillary", "red ginger", "grape hyacinth", "corn poppy",
+    "prince of wales feathers", "stemless gentian", "artichoke", "sweet william", "carnation",
+    "garden phlox", "love in the mist", "mexican aster", "alpine sea holly", "ruby-lipped cattleya",
+    "cape flower", "great masterwort", "siam tulip", "lenten rose", "barbeton daisy", "daffodil",
+    "sword lily", "poinsettia", "bolero deep blue", "wallflower", "marigold", "buttercup",
+    "oxeye daisy", "common dandelion", "petunia", "wild pansy", "primula", "sunflower",
+    "pelargonium", "bishop of llandaff", "gaura", "geranium", "orange dahlia",
+    "pink-yellow dahlia?", "cautleya spicata", "japanese anemone", "black-eyed susan", "silverbush",
+    "californian poppy", "osteospermum", "spring crocus", "bearded iris", "windflower",
+    "tree poppy", "gazania", "azalea", "water lily", "rose", "thorn apple", "morning glory",
+    "passion flower", "lotus", "toad lily", "anthurium", "frangipani", "clematis", "hibiscus",
+    "columbine", "desert-rose", "tree mallow", "magnolia", "cyclamen", "watercress", "canna lily",
+    "hippeastrum", "bee balm", "ball moss", "foxglove", "bougainvillea", "camellia", "mallow",
+    "mexican petunia", "bromelia", "blanket flower", "trumpet creeper", "blackberry lily",
+]
+CLASS_NAMES_SHA256 = "f5a3bda044faf55b626a924fae178aed1ec0dd6fdfa793cc59df4ce4bd3714ac"
 
 
 def verify_test_images(archive_path, image_paths):
@@ -32,16 +53,12 @@ def verify_test_images(archive_path, image_paths):
             if not member.isfile() or member.name in digests:
                 raise RuntimeError("Invalid or duplicate archive image entry.")
             with archive.extractfile(member) as stream:
-                if hasattr(hashlib, "file_digest"):
-                    digest = hashlib.file_digest(stream, "sha256").hexdigest()
-                else:
-                    digest = hashlib.sha256(stream.read()).hexdigest()
+                digest = digest_stream(stream)
             if sha256(expected[member.name]) != digest:
                 raise RuntimeError(f"Extracted image differs from original archive: {member.name}")
             digests[member.name] = digest
     if set(digests) != set(expected):
         raise RuntimeError("Test images missing from official archive.")
-    # Stable digest of every test filename and its bytes, independent of smoke limit.
     canonical = "".join(f"{name}\t{digests[name]}\n" for name in sorted(digests))
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
@@ -55,7 +72,6 @@ def load(root, config, preprocess):
     base = inside_repo(root, config["data_dir"]) / "flowers-102"
     base.mkdir(parents=True, exist_ok=True)
     print("Preparing Flowers102: verifying archive, labels and official split...", flush=True)
-    # Always check all three files, even when torchvision finds an existing jpg folder.
     for name, md5 in FILES.items():
         download_url(config["dataset_download_url"] + name, str(base), filename=name, md5=md5)
 
@@ -75,7 +91,11 @@ def load(root, config, preprocess):
     image_ids = splits["tstid"]
     targets = [labels[i - 1] - 1 for i in image_ids]
     image_paths = [base / "jpg" / f"image_{i:05d}.jpg" for i in image_ids]
-    if len(dataset) != PROTOCOL["num_samples"] or len(dataset.classes) != PROTOCOL["num_classes"]:
+    if hashlib.sha256("\n".join(CLASS_NAMES).encode("utf-8")).hexdigest() != CLASS_NAMES_SHA256:
+        raise RuntimeError("Pinned Flowers102 class names changed.")
+    if getattr(dataset, "classes", CLASS_NAMES) != CLASS_NAMES:
+        raise RuntimeError("Torchvision Flowers102 class names differ from the pinned list.")
+    if len(dataset) != PROTOCOL["num_samples"] or len(CLASS_NAMES) != PROTOCOL["num_classes"]:
         raise RuntimeError("Unexpected Flowers102 test size or class count.")
     if dataset._labels != targets or list(dataset._image_files) != image_paths:
         raise RuntimeError("Torchvision labels/image order differ from the official tstid protocol.")
@@ -84,14 +104,14 @@ def load(root, config, preprocess):
     print("Checking extracted test image bytes against the original archive...", flush=True)
     images_hash = verify_test_images(base / "102flowers.tgz", image_paths)
     return DatasetBundle(
-        dataset, targets, list(dataset.classes),
+        dataset, targets, list(CLASS_NAMES),
         [f"flowers102/test/image_{i:05d}.jpg" for i in image_ids],
         {"name": "Flowers102", "split": "test", "split_key": "tstid", "origin_url": ORIGIN,
          "download_url": config["dataset_download_url"], "source_md5": FILES,
          "source_sha256": {name: sha256(base / name) for name in FILES},
          "test_images_sha256": images_hash, "test_images_archive_verified": True,
          "label_policy": "original_1_based_minus_1", "sample_order": "setid.mat:tstid",
-         "class_names_source": f"torchvision.datasets.Flowers102.classes@{importlib.metadata.version('torchvision')}",
-         "class_names_sha256": hashlib.sha256("\n".join(dataset.classes).encode("utf-8")).hexdigest(),
+         "class_names_source": "torchvision.datasets.Flowers102.classes, pinned in the adapter",
+         "class_names_sha256": CLASS_NAMES_SHA256,
          "torchvision_integrity_checked": True},
     )

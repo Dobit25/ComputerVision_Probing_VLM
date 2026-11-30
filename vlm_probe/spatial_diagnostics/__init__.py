@@ -1,4 +1,4 @@
-"""Spatial failure mechanism diagnostics (P2.1) and zero-shot region mitigation (P2.2-P2.3)."""
+"""Spatial failure diagnostics and zero-shot region scoring."""
 
 from .mechanism import decompose_pair_matrix, analyze_frozen_spatial_runs
 from .quadrant_mitigation import relational_scores_from_regions, evaluate_geometric_upper_bound
@@ -9,4 +9,3 @@ __all__ = [
     "relational_scores_from_regions",
     "evaluate_geometric_upper_bound",
 ]
-

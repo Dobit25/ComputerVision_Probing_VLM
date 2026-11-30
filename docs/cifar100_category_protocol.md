@@ -1,6 +1,6 @@
 # CIFAR-100 category v1 — một cặp prompt, chốt trước inference
 
-Phạm vi được thu hẹp theo yêu cầu người dùng: chỉ OpenAI CLIP ViT-B/32 trên CIFAR-100. Giữ giao thức model/ảnh của baseline core, môi trường `gen`, FP32, QuickGELU, batch ảnh 32, text batch 100, seed 0. Chạy smoke 200 ảnh rồi full 10.000 ảnh test. Không chọn template theo kết quả smoke/test.
+Phạm vi: chỉ CLIP ViT-B/32 trên CIFAR-100. Giữ giao thức model/ảnh của baseline core, FP32, QuickGELU, batch ảnh 32, text batch 100, seed 0. Chạy smoke 200 ảnh rồi full 10.000 ảnh test. Không chọn template theo kết quả smoke/test.
 
 ## Hai điều kiện
 
@@ -32,12 +32,10 @@ Baseline chạy lại phải khớp từng dự đoán với `full_cifar100_clip
 ## Lệnh chạy
 
 ```powershell
-conda activate gen
 python -m vlm_probe.category_study --smoke --run-name smoke_cifar100_category_v1
 python -m vlm_probe.category_study.audit results/smoke_cifar100_category_v1
 python -m vlm_probe.category_study --run-name full_cifar100_category_v1
 python -m vlm_probe.category_study.audit results/full_cifar100_category_v1
-python -m vlm_probe.category_study.report results/full_cifar100_category_v1
 ```
 
-Tên run phải mới khi chạy lại. Runner dùng adapter CIFAR-100 để chuẩn bị dữ liệu; audit cần dữ liệu CIFAR-100 cục bộ và baseline tham chiếu. Báo cáo được dựng tại `reports/cifar100_category_v1/`.
+Tên run phải mới khi chạy lại. Runner dùng adapter CIFAR-100 để chuẩn bị dữ liệu; audit cần dữ liệu CIFAR-100 cục bộ và baseline tham chiếu.

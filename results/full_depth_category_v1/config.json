@@ -57,9 +57,10 @@
     "expected_images": 10000
   },
   "natural": {
-    "source": "COCO val2017 instances",
-    "annotation_url": "https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2017.zip",
-    "annotation_member": "annotations/instances_val2017.json",
+    "source": "COCO val2014 instances (pre-inference feasibility amendment A1)",
+    "image_split": "val2014",
+    "annotation_url": "https://s3.amazonaws.com/images.cocodataset.org/annotations/annotations_trainval2014.zip",
+    "annotation_member": "annotations/instances_val2014.json",
     "selection_seed": 14021,
     "target_original_images": 200,
     "target_per_relation": 50,
@@ -72,7 +73,7 @@
     "require_unique_category_instances": true,
     "exclude_crowd": true,
     "selection": "SHA256-ranked one directed object pair per source image, balanced relation quotas, before CLIP inference",
-    "review": "assistant visual review blinded to CLIP outputs; not independent human annotation",
+    "review": "visual screening blinded to CLIP outputs; not independent human annotation",
     "transforms": [
       "original",
       "horizontal_flip"

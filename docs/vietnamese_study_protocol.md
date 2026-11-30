@@ -1,8 +1,8 @@
 # Giao Thức Đánh Giá Chéo Ngôn Ngữ Tiếng Việt & Ngữ Cảnh Văn Hóa Việt Nam (P4.1–P4.4)
 
 - **Phiên bản giao thức:** `vietnamese_study_v1`
-- **Model cố định:** `OpenAI CLIP ViT-B/32` (`QuickGELU`, `FP32`, byte-level BPE tokenizer `49.408` vocab, `context_length = 77`)
-- **Mục tiêu:** Trả lời câu hỏi nghiên cứu **`RQ4`** trong [`docs/p0_requirements_and_rqs.md`](p0_requirements_and_rqs.md):
+- **Model cố định:** `CLIP ViT-B/32` (`QuickGELU`, `FP32`, byte-level BPE tokenizer `49.408` vocab, `context_length = 77`)
+- **Mục tiêu:** Trả lời câu hỏi nghiên cứu **`RQ4`**:
   > *Khi chuyển sang prompt tiếng Việt (có dấu, không dấu, và ghép song ngữ), hiệu năng của CLIP ViT-B/32 suy giảm ra sao, và mức suy giảm đó liên hệ thế nào với hiện tượng phân mảnh subword (BPE token fertility) cũng như độ lệch căn chỉnh không gian nhúng Anh–Việt?*
 
 ---
@@ -35,7 +35,7 @@
 ## 2. Chẩn Đoán Phân Mảnh BPE (BPE Tokenization Fertility) & Căn Chỉnh Nhúng
 
 ### 2.1. Chỉ số phân mảnh BPE (`vlm_probe/vietnamese_study/bpe_diagnostics.py`)
-Trên toàn bộ 100 lớp CIFAR-100 và các câu probing, bộ phân tích BPE đo trực tiếp trên `SimpleTokenizer` của OpenAI CLIP:
+Trên toàn bộ 100 lớp CIFAR-100 và các câu probing, bộ phân tích BPE đo trực tiếp trên `SimpleTokenizer` của CLIP:
 - **`mean_subword_tokens_per_prompt`**: Số lượng BPE subword tokens trung bình (không tính `<start_of_text>` và `<end_of_text>`).
 - **`mean_subword_tokens_per_label`**: Số lượng BPE subword tokens trung bình chỉ tính riêng phần tên lớp.
 - **`token_fertility` (Số subword tokens trên mỗi từ đơn cách khoảng trắng)**:

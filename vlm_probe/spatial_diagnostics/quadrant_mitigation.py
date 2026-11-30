@@ -1,9 +1,4 @@
-"""Region / Half-Canvas Zero-Shot Spatial Scoring Mitigation (P2.2 - P2.3).
-
-Splits each image into four half-canvases (left, right, top, bottom) and uses
-single-object prompts ("a {medium} of {object}.") with the frozen CLIP model
-to localize each object and infer their spatial relation without training.
-"""
+"""Half-canvas zero-shot spatial scoring."""
 
 from collections import defaultdict
 from pathlib import Path
@@ -33,22 +28,7 @@ def crop_half_canvases(pil_image):
 
 
 def relational_scores_from_regions(region_scores_a, region_scores_b):
-    """Compute 4-way relational scores [left_of, right_of, above, below] from half-canvas scores.
-
-    Parameters
-    ----------
-    region_scores_a : dict or array-like of shape (..., 4)
-        Cosine similarity of object A prompt on (left, right, top, bottom) halves.
-    region_scores_b : dict or array-like of shape (..., 4)
-        Cosine similarity of object B prompt on (left, right, top, bottom) halves.
-
-    Returns
-    -------
-    scores : np.ndarray of shape (..., 4)
-        [S_left_of(A,B), S_right_of(A,B), S_above(A,B), S_below(A,B)]
-        Guaranteed antisymmetric under swapping left<->right or top<->bottom,
-        eliminating additive single-class prior bias.
-    """
+    """Compute 4-way relational scores [left_of, right_of, above, below] from half-canvas scores."""
     if isinstance(region_scores_a, dict):
         sa = np.stack([region_scores_a[k] for k in ("left", "right", "top", "bottom")], axis=-1)
         sb = np.stack([region_scores_b[k] for k in ("left", "right", "top", "bottom")], axis=-1)
@@ -58,10 +38,8 @@ def relational_scores_from_regions(region_scores_a, region_scores_b):
     if sa.shape != sb.shape or sa.shape[-1] != 4:
         raise ValueError("Expected matching (..., 4) arrays for (left, right, top, bottom).")
 
-    # Horizontal contrast: how much more A is on the left vs right relative to B
     s_left = (sa[..., 0] - sa[..., 1]) - (sb[..., 0] - sb[..., 1])
     s_right = -s_left
-    # Vertical contrast: how much more A is on the top vs bottom relative to B
     s_above = (sa[..., 2] - sa[..., 3]) - (sb[..., 2] - sb[..., 3])
     s_below = -s_above
     return np.stack([s_left, s_right, s_above, s_below], axis=-1)
@@ -87,15 +65,7 @@ def _box_half_overlap(bbox, width, height):
 
 
 def evaluate_geometric_upper_bound():
-    """Evaluate the exact geometric upper bound of half-canvas cropping on synthetic and COCO natural sets.
-
-    Checks how often an ideal single-object detector on half-canvases (left/right/top/bottom)
-    correctly resolves the spatial relation on:
-      1. Synthetic depth benchmark (1,440 images)
-      2. Natural exploratory COCO benchmark (200 sources + 200 flips)
-      3. Natural confirmation COCO benchmark (100 horizontal sources + 100 flips)
-    and identifies why natural images still suffer when both objects lie in the same half-canvas!
-    """
+    """Evaluate the exact geometric upper bound of half-canvas cropping on synthetic and COCO natural sets."""
     depth_cfg = read_json(ROOT / "configs/probing_depth_v1.json")
     syn_images = spatial_images(depth_cfg, materialize=False)
     syn_correct = 0
@@ -136,7 +106,6 @@ def evaluate_geometric_upper_bound():
                 four_way_ok += 1
             if target in (0, 1) and int(rel_scores[:2].argmax()) == target:
                 two_way_ok += 1
-            # Check if centers of A and B lie on opposite sides of the image midline
             cx_a = r["bbox_a"][0] + r["bbox_a"][2] / 2.0
             cx_b = r["bbox_b"][0] + r["bbox_b"][2] / 2.0
             cy_a = r["bbox_a"][1] + r["bbox_a"][3] / 2.0
@@ -274,4 +243,3 @@ def run_live_mitigation(smoke=False, run_name=None):
     finish(out, manifest)
     print(summary, flush=True)
     return summary
-

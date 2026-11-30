@@ -1,4 +1,4 @@
-"""Ensemble constructors and template sensitivity metrics with paired bootstrap CIs (P3.2-P3.3)."""
+"""Ensemble constructors and template sensitivity metrics with paired bootstrap intervals."""
 
 import numpy as np
 
@@ -18,22 +18,7 @@ def l2_normalize(vectors, eps=1e-12):
 
 
 def text_embedding_ensemble(template_embeddings):
-    """CLIP-style two-stage L2-normalized text-embedding ensemble (P3.2 Method 1).
-
-    Parameters
-    ----------
-    template_embeddings : list/sequence of (C, D) arrays or (M, C, D) array
-        Each template's class embeddings. Every vector is first L2-normalized,
-        then averaged across the M templates, and L2-normalized again.
-
-    Returns
-    -------
-    ensembled : np.ndarray of shape (C, D), dtype float32
-        Unit-norm ensembled class embeddings.
-    alignment_norms : np.ndarray of shape (C,), dtype float64
-        Pre-normalization mean vector norm ||bar{t}_c||_2 in (0, 1], measuring
-        inter-template directional agreement for each class c.
-    """
+    """CLIP-style two-stage L2-normalized text-embedding ensemble (method 1)."""
     stack = np.stack([l2_normalize(emb) for emb in template_embeddings], axis=0).astype(np.float64)
     if stack.ndim != 3:
         raise ValueError(f"Expected 3D stack (M, C, D), got shape {stack.shape}.")
@@ -46,16 +31,7 @@ def text_embedding_ensemble(template_embeddings):
 
 
 def logit_average_ensemble(scores_by_template):
-    """Average cosine similarity / logit matrices across M templates (P3.2 Method 2a).
-
-    Parameters
-    ----------
-    scores_by_template : list/sequence of (N, C) score matrices or (M, N, C) array
-
-    Returns
-    -------
-    mean_scores : np.ndarray of shape (N, C), dtype float32
-    """
+    """Average cosine similarity / logit matrices across M templates (method 2a)."""
     stack = np.stack([np.asarray(s, dtype=np.float64) for s in scores_by_template], axis=0)
     if stack.ndim != 3 or not np.isfinite(stack).all():
         raise ValueError(f"Invalid score stack shape {stack.shape}.")
@@ -63,17 +39,7 @@ def logit_average_ensemble(scores_by_template):
 
 
 def probability_average_ensemble(scores_by_template, logit_scale=100.0):
-    """Average temperature-scaled softmax probability distributions across M templates (P3.2 Method 2b).
-
-    Parameters
-    ----------
-    scores_by_template : list/sequence of (N, C) score matrices
-    logit_scale : float, default 100.0 (OpenAI CLIP ViT-B/32 learned exp(logit_scale) ~ 100.0)
-
-    Returns
-    -------
-    mean_probs : np.ndarray of shape (N, C), dtype float32
-    """
+    """Average temperature-scaled softmax probability distributions across M templates (method 2b)."""
     stack = np.stack([np.asarray(s, dtype=np.float64) for s in scores_by_template], axis=0)
     if stack.ndim != 3 or not np.isfinite(stack).all():
         raise ValueError(f"Invalid score stack shape {stack.shape}.")
@@ -101,19 +67,7 @@ def summarize_template_suite(
     bootstrap_draws=2000,
     bootstrap_seed=1402,
 ):
-    """Compute all P3.3 prompt sensitivity and ensembling statistics.
-
-    Parameters
-    ----------
-    scores_dict : dict of {template_name: (N, C) score matrix}
-    targets : array-like of shape (N,) with integer ground-truth indices
-    baseline_key : str, key in `scores_dict` representing the baseline template
-    ensemble_scores_dict : optional dict of additional ensemble score matrices
-        (e.g., `{"text_embedding_ensemble": emb_scores}`). `logit_ensemble` and
-        `prob_ensemble` over all keys in `scores_dict` are always computed automatically.
-    groups : optional array-like of shape (N,) for cluster bootstrap (probing tasks).
-        If None, stratified class paired bootstrap on `targets` is used.
-    """
+    """Compute all prompt sensitivity and ensembling statistics."""
     y = np.asarray(targets, dtype=int)
     n = len(y)
     if baseline_key not in scores_dict:
@@ -203,4 +157,3 @@ def summarize_template_suite(
         "single_templates": single_results,
         "ensembles": ensemble_results,
     }
-

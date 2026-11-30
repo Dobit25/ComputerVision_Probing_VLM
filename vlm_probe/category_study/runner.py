@@ -183,4 +183,3 @@ def evaluate(root, output, config, manifest):
     write_csv(output / 'per_category.csv', groups)
     manifest['artifact_sha256'] = {p.name: sha256(p) for p in output.iterdir() if p.name != 'manifest.json'}
     print({name: metrics[name]['top1_accuracy_percent'] for name in ('baseline', 'category')}, flush=True)
-

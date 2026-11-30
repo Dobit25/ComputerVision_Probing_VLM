@@ -62,9 +62,16 @@ def download_ranges(url, path, workers=4, chunk_size=8 * 1024 * 1024):
                     output.write(block)
 
 
+def digest_stream(stream, algorithm="sha256"):
+    digest = hashlib.new(algorithm)
+    while block := stream.read(1024 * 1024):
+        digest.update(block)
+    return digest.hexdigest()
+
+
 def digest_file(path, algorithm="sha256"):
     with Path(path).open("rb") as stream:
-        return hashlib.file_digest(stream, algorithm).hexdigest()
+        return digest_stream(stream, algorithm)
 
 
 def obtain(path, urls, expected, algorithm="sha256"):

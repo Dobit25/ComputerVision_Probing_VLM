@@ -179,7 +179,6 @@ class Engine:
         return self.torch.from_numpy(array)
 
     def scores(self, images, texts):
-        # Same 32-image GEMM geometry as baseline, including cached image features.
         with self.torch.inference_mode():
             text = texts.to('cuda')
             return np.concatenate([(images[i:i+32].to('cuda') @ text.T).cpu().numpy()

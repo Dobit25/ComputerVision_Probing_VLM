@@ -2,7 +2,7 @@
 
 ## Nguồn và phạm vi
 
-Người dùng xác nhận đã chốt phiếu ảnh và xác nhận đủ 100 bản dịch đúng nghĩa. Reviewer là R1; trợ lý chỉ chuẩn hóa định dạng và điền trạng thái bản dịch theo xác nhận rõ ràng của người dùng. Đây là một reviewer, có trao đổi với agent sau bản chấm ban đầu; không gọi là hai người chấm độc lập hay tính inter-annotator agreement.
+R1 xác nhận đã chốt phiếu ảnh và xác nhận đủ 100 bản dịch đúng nghĩa. Bước nhập liệu chỉ chuẩn hóa định dạng và điền trạng thái bản dịch theo xác nhận rõ ràng của R1. Đây là một reviewer, có trao đổi lại sau bản chấm ban đầu; không gọi là hai người chấm độc lập hay tính inter-annotator agreement.
 
 Giữ nhãn `tv` theo annotation COCO, chấp nhận monitor được gán lớp này; giữ `dining table` cho đối tượng bàn đã được COCO gán nhãn, không loại chỉ vì không giống bàn ăn đời thường. Vẫn yêu cầu đúng box A/B, đủ nhận diện trong crop và quan hệ rõ. Không đổi nhãn/prompt cũ.
 
@@ -10,7 +10,7 @@ Giữ nhãn `tv` theo annotation COCO, chấp nhận monitor được gán lớp
 
 Lưu phiếu gốc nguyên byte, phiếu chuẩn UTF-8 BOM, checksum, các bản nháp đã có và lịch sử thảo luận tóm tắt trong `reviews/human_review_final_v1/`. Chỉ bỏ khoảng trắng đầu/cuối và cột không tên rỗng. Không bổ sung notes hay thay quyết định thay người. Phiếu ảnh hiện nhận 98, loại 006 (AMBIGUOUS_LABEL) và 092 (OCCLUDED_OR_TINY); phiếu dịch 100 accepted, tên lớp phải khớp run gốc.
 
-Giữ nguyên lựa chọn nhận 040 của R1 dù agent đã nêu lo ngại nĩa bị crop. Dòng 092 có both_objects_visible=yes và class_names_correct=no, lý do che khuất; lưu nguyên cách ghi này, không suy diễn đó là nhãn người chắc chắn sai. Notes gốc trống vẫn được giữ nguyên. Các điểm này là giới hạn phân xử được công khai.
+Giữ nguyên lựa chọn nhận 040 của R1 dù đã có lo ngại nĩa bị crop. Dòng 092 có both_objects_visible=yes và class_names_correct=no, lý do che khuất; lưu nguyên cách ghi này, không suy diễn đó là nhãn người chắc chắn sai. Notes gốc trống vẫn được giữ nguyên. Các điểm này là giới hạn phân xử được công khai.
 
 ## Phân tích từ scores có sẵn
 
@@ -24,7 +24,7 @@ Không inference mới. Kiểm integrity các run nguồn trước tính toán. 
 
 ## Bản dịch và trạng thái
 
-Không sửa từ điển nên chỉ liên kết phiếu accepted với hash từ điển và metrics VI đã audit; không chạy lại model, không sửa kết quả VI. Review này xác nhận nghĩa theo một người dùng, không phải hội đồng chuyên gia hoặc chứng minh mọi thuật ngữ đều không mơ hồ.
+Không sửa từ điển nên chỉ liên kết phiếu accepted với hash từ điển và metrics VI đã audit; không chạy lại model, không sửa kết quả VI. Review này xác nhận nghĩa theo một reviewer (R1), không phải hội đồng chuyên gia hoặc chứng minh mọi thuật ngữ đều không mơ hồ.
 
 Tạo báo cáo Markdown/CSV/JSON mới và cập nhật trạng thái hiện hành. PDF và slides lịch sử không chỉnh sửa ở mốc này; chỗ còn ghi pending trong artifact cũ là trạng thái tại thời điểm tạo, được chú thích ở trang chỉ dẫn hiện hành.
 

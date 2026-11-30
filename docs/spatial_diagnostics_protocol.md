@@ -1,8 +1,8 @@
 # Giao Thức Chẩn Đoán Cơ Chế & Khắc Phục Zero-Shot Cho Quan Hệ Không Gian (P2.1–P2.3)
 
 - **Phiên bản giao thức:** `spatial_diagnostics_v1`
-- **Model đối tượng:** `OpenAI CLIP ViT-B/32` (`QuickGELU`, `FP32`)
-- **Mục tiêu:** Trả lời câu hỏi nghiên cứu **`RQ2`** trong [`docs/p0_requirements_and_rqs.md`](p0_requirements_and_rqs.md):
+- **Model đối tượng:** `CLIP ViT-B/32` (`QuickGELU`, `FP32`)
+- **Mục tiêu:** Trả lời câu hỏi nghiên cứu **`RQ2`**:
   > *Thất bại quan hệ không gian của CLIP bắt nguồn từ cơ chế nào (text-side directional collapse, image-side flip invariance, hay prior áp đảo), và liệu một phương pháp đánh giá có nhận thức vùng (crop/half-canvas zero-shot scoring, không huấn luyện) có khắc phục được lỗi này trên ảnh tổng hợp có kiểm soát nhưng gặp giới hạn gì trên ảnh tự nhiên?*
 
 ---

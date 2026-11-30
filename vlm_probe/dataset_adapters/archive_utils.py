@@ -5,7 +5,7 @@ import json
 import tarfile
 from collections import Counter
 
-from ..assets import obtain
+from ..assets import digest_stream, obtain
 from ..io_utils import sha256
 
 
@@ -23,8 +23,6 @@ def verify_members(archive_path, extraction_root, paths):
         raise ValueError("Duplicate paths in dataset input.")
     actual = {}
     print(f"Checking {len(paths)} extracted files against {archive_path.name}...", flush=True)
-    # Stream the archive first, then read extracted files in filename order.
-    # Alternating archive and image reads causes excessive seeks on slower disks.
     with tarfile.open(archive_path, "r|gz") as archive:
         for member in archive:
             name = member.name.removeprefix("./")
@@ -33,7 +31,7 @@ def verify_members(archive_path, extraction_root, paths):
             if not member.isfile() or name in actual:
                 raise ValueError(f"Invalid archive entry: {name}")
             with archive.extractfile(member) as stream:
-                digest = hashlib.file_digest(stream, "sha256").hexdigest()
+                digest = digest_stream(stream)
             actual[name] = digest
             if len(actual) % 5000 == 0:
                 print(f"Archive members hashed: {len(actual)}/{len(expected)}", flush=True)

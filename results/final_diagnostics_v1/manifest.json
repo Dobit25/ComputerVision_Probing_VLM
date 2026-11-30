@@ -2,21 +2,21 @@
   "study": "final_diagnostics_v1",
   "status": "completed",
   "new_inference": false,
-  "created_at_utc": "2026-11-28T08:10:26.124338+00:00",
-  "code_sha256": "a60cf352352c9695afb4c14fb7274339f377f00a560db01b66b592b0825f7e0e",
+  "created_at_utc": "2026-11-29T17:07:27.984008+00:00",
+  "code_sha256": "ff7a1952b88c2a31961830cbcc86a6c4f1bf3043362963d54d91d60080b8aebb",
   "input_sha256": {
-    "results/full_probing_clip_b32_v1/predictions.jsonl": "f0f3daf364ee01800e3a1d14bb8d1ba58b24d2c63c7150f5b458a01e781918a1",
-    "results/full_probing_clip_b32_v1/metrics.json": "07971fe51355da6d9ad3334248efd74dd14df92f176a3b96a69381eed70c6587",
-    "results/evidence_matrix_1117_v1/metrics.json": "881a7e9d52c7b5c2aece21637ebce48b57af0c61f07a2d2db8dfe77f6f66c936",
+    "results/full_probing_clip_b32_v1/predictions.jsonl": "8269e515d5f501a483ba4e8581705792dd69a2bca9b5a6a45a6da46916c83ff6",
+    "results/full_probing_clip_b32_v1/metrics.json": "8c57be061c3d7e9f520ce18aae138580ed3f8c0fa1244cecad8e3723bbbb2d84",
+    "results/evidence_matrix_v1/metrics.json": "008dd6f50fcbca709161f114d7eb4cdc4fc17935531384e442eb1038647aa49c",
     "results/full_vietnamese_cifar100_v1/scores.npz": "2e72b7b677cd4125001783bd2ad5ed86c342134fc3d78cbffc687d11ede2dc7e",
-    "results/full_vietnamese_cifar100_v1/metrics.json": "c1827475843b43af48a3349dc797c663c1df683d8c3300252ec607ca5ae3854a",
+    "results/full_vietnamese_cifar100_v1/metrics.json": "a344a4105a0c3338ee88de54dd21ce476c3470958865670143fc56cfe1691a9f",
     "results/full_vietnamese_cifar100_v1/bpe_diagnostics.json": "b15205dd9fbcae801eddef60f6a39fc73350302b3402aec35f41e3da437bf2db",
     "results/full_vietnamese_cifar100_v1/multilingual_classes.json": "0d58ab3697f89dd552e492988dbff5a90ac11a621eb85f140ec59819d963155a",
-    "results/full_cifar100_clip_b32_v1/predictions.csv": "fd7917f8195a0b93ac3d8fb10515f7638109903bd9c3a4a4931b2778a2ca0d7c"
+    "results/full_cifar100_clip_b32_v1/predictions.csv": "dcf0f5a2a2962d48cfccec7f1bfe95ff2d8b27d861d7b2e6b33ac28ec108a4ae"
   },
   "artifact_sha256": {
     "counting_deep.csv": "ce9c8f60bcc63da46647a09c793d9e998f699628596aa60dd983a2047f4fb2ea",
-    "metrics.json": "c0bed85b3bd610bc6595f67bef8b1819a0affe25ae75f02de2ba69be1ce7317c",
+    "metrics.json": "71156ceb8959cfc9dac9b17927f398d746f911eea9167fae84dfb97fa686e52a",
     "negation_deep.csv": "5ce4448ec786a6f0bd19640b8c85f4415ed55b2bc298d1ec1e1d87251e5d8f95",
     "vietnamese_per_class.csv": "9586e5c91643f8810453b8b01bc93942830ce9fca98a384c7d56c859e7c19b67"
   }

@@ -21,7 +21,7 @@
       "role": "primary",
       "selection": "results/natural_confirmation_selection_v1/selected.json",
       "baseline": "results/full_natural_confirmation_v1",
-      "regions_run": "results/full_natural_regions_confirmation_review_v2",
+      "regions_run": "results/full_natural_regions_confirmation_v1",
       "membership": "results/human_review_followup_v1/source_membership.csv",
       "primary_choices": 2
     },
@@ -30,7 +30,7 @@
       "role": "cross_check",
       "selection": "results/depth_natural_selection_v1/selected.json",
       "baseline": "results/full_depth_natural_v1",
-      "regions_run": "results/full_natural_regions_exploratory_review_v2",
+      "regions_run": "results/full_natural_regions_exploratory_v1",
       "membership": null,
       "primary_choices": 4
     }

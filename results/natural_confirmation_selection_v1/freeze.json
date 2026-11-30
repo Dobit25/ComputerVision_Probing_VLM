@@ -5,12 +5,24 @@
     "candidate_metadata.json": "72fe632d4db4bd17661260460dac45a4a8d8fc994e3786dbe6ab9355b926eb4a",
     "duplicate_screen.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
     "new_candidates.json": "7aa44322303fdeca33234cc778f97d73e74b270c606cdf88bcd7ea3ca52ed476",
-    "new_review.json": "6c55226528dcf78b67ef4d1c66cf5814e7de6695439e56fde3077e5b0d0d8748",
+    "new_review.json": "cf6bd5f6e4fd54bc66279d51760b2d9210aad53fa4a831e0e60c9ab89480467e",
     "old_candidates.json": "286f503655ee8eb0799b9212afd0f49613593329a3458bfd4934ab0782dd354c",
-    "old_review.json": "ea5c1cf763193d9dec90b9a1b01d55240ab2661438194dfa7ceeef9662b6f709",
-    "preparation.json": "f677db66c8e8857374e34b3eff3442c6deb2fc8988ae23115c97c1c0bae4cb2b",
+    "old_review.json": "08971f341c8ea156f2eddf750cf82b999c494cdf94278f46a77c603a4af71a9d",
+    "preparation.json": "e2e6e9f6f589a0295bce577b58181e7ceb4a66afbb3120bd088c455a6b48c7d2",
     "selected.json": "656ed246180ae78e57535a34665771d8e786318eda07819d2048acb813534dd5"
   },
-  "config_sha256": "951f778cee2d2bb5c892abd42f179add3a3c29e32e63e3b6ad35a923619e5dce",
-  "protocol_sha256": "609fd9c44470aa6d6c4b53e905af898da7d928755d7610469c313ae601d40cd8"
+  "config_sha256": "0b4e74878e83bb7be65075c0a00d1727cba43074061f8def4ae9b41523d5cdd1",
+  "protocol_sha256": "01513eb4658bc702a0396cea4861c67f1cd1bf57b0ac9f2b86cb9845e0606a90",
+  "amendments": [
+    {
+      "note": "Descriptive wording edited on 2026-11-29; no parameter, selection or decision changed.",
+      "previous_sha256": {
+        "configs/natural_confirmation_v1.json": "951f778cee2d2bb5c892abd42f179add3a3c29e32e63e3b6ad35a923619e5dce",
+        "docs/natural_confirmation_protocol.md": "609fd9c44470aa6d6c4b53e905af898da7d928755d7610469c313ae601d40cd8",
+        "results/natural_confirmation_selection_v1/old_review.json": "ea5c1cf763193d9dec90b9a1b01d55240ab2661438194dfa7ceeef9662b6f709",
+        "results/natural_confirmation_selection_v1/new_review.json": "6c55226528dcf78b67ef4d1c66cf5814e7de6695439e56fde3077e5b0d0d8748",
+        "results/natural_confirmation_selection_v1/preparation.json": "f677db66c8e8857374e34b3eff3442c6deb2fc8988ae23115c97c1c0bae4cb2b"
+      }
+    }
+  ]
 }

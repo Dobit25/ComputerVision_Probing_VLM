@@ -1,9 +1,4 @@
-"""Prior-to-Signal Ratio (PSR) decomposition for 2x2 spatial score matrices (P2.1).
-
-Proves quantitatively why CLIP's 2x2 assignment accuracy (~50-56%) coexists with
-near-zero single-image pair accuracy (both_images_correct ~0.56-4.00%): the
-position-invariant prior bias |B| dominates the spatial flip signal |Delta_spatial|.
-"""
+"""Prior-to-signal decomposition of 2x2 spatial score matrices."""
 
 from collections import defaultdict
 from pathlib import Path
@@ -17,19 +12,7 @@ CONFIG_PATH = ROOT / "configs/spatial_diagnostics_v1.json"
 
 
 def decompose_pair_matrix(matrix):
-    """Decompose a 2x2 score matrix [[s(I0,c0), s(I0,c1)], [s(I1,c0), s(I1,c1)]].
-
-    Returns:
-      - d0: s(I0, c0) - s(I0, c1)  (correct on I0 iff d0 > 0)
-      - d1: s(I1, c0) - s(I1, c1)  (correct on I1 iff d1 < 0)
-      - prior_bias_B: 0.5 * (d0 + d1)  (position-invariant preference for c0 over c1)
-      - spatial_signal_delta: 0.5 * (d0 - d1) = 0.5 * assignment_gap
-      - assignment_gap: d0 - d1
-      - abs_prior_to_signal_ratio: |B| / max(|Delta_spatial|, 1e-12)
-      - assignment_correct: Delta_spatial > 0
-      - both_images_correct: (d0 > 0) and (d1 < 0), equivalent to Delta_spatial > |B|
-      - same_label_collapse: (d0 > 0 and d1 > 0) or (d0 < 0 and d1 < 0), i.e., |B| > |Delta_spatial|
-    """
+    """Decompose a 2x2 score matrix [[s(I0,c0), s(I0,c1)], [s(I1,c0), s(I1,c1)]]."""
     m = np.asarray(matrix, dtype=np.float64)
     if m.shape != (2, 2) or not np.isfinite(m).all():
         raise ValueError(f"Expected finite 2x2 matrix, got shape {m.shape}.")
@@ -88,7 +71,6 @@ def analyze_run_pairs(run_dir, bootstrap_draws=2000, bootstrap_seed=1402):
         sub_matrix = scores[[item[0] for item in pair_items]][:, target_ids]
         dec = decompose_pair_matrix(sub_matrix)
         if dec["both_images_correct"] != dec["signal_exceeds_prior"]:
-            # Only possible on exact boundary tie d0==0 or d1==0
             pass
         records.append({
             "group_id": key[0],
@@ -143,7 +125,7 @@ def analyze_run_pairs(run_dir, bootstrap_draws=2000, bootstrap_seed=1402):
 
 
 def analyze_frozen_spatial_runs(output_path=None):
-    """Run P2.1 Prior-to-Signal decomposition across all three frozen spatial benchmarks."""
+    """Run Prior-to-Signal decomposition across all three frozen spatial benchmarks."""
     cfg = read_json(CONFIG_PATH)
     results = {}
     for name, rel_path in cfg["frozen_runs"].items():
@@ -158,4 +140,3 @@ def analyze_frozen_spatial_runs(output_path=None):
     if output_path is not None:
         write_json(Path(output_path), results)
     return results
-

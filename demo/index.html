@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLIP ViT-B/32 Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #f8fafc; --surface: #ffffff; --line: #e2e8f0; --line-strong: #cbd5e1;
+    --text: #0f172a; --muted: #475569; --faint: #64748b;
+    --primary: #0f766e; --primary-hover: #115e59; --primary-soft: #f0fdfa;
+    --good: #15803d; --good-soft: #f0fdf4; --bad: #b91c1c; --bad-soft: #fef2f2; --weak: #b45309;
+    --ring: 0 0 0 3px rgba(15, 118, 110, .25);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.55 Inter, system-ui, sans-serif; }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", Inter, system-ui, sans-serif; font-weight: 700; margin: 0; }
+  .container { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+
+  header { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .titlebar { padding-top: 20px; }
+  h1 { font-size: 24px; }
+  .lede { color: var(--muted); margin: 4px 0 0; }
+  nav { display: flex; gap: 24px; margin-top: 16px; }
+  nav button { background: none; border: 0; padding: 12px 0; font: inherit; font-weight: 600; color: var(--muted);
+               border-bottom: 2px solid transparent; cursor: pointer; transition: color .15s, border-color .15s; }
+  nav button:hover { color: var(--text); }
+  nav button[aria-selected="true"] { color: var(--primary); border-bottom-color: var(--primary); }
+
+  main.container { padding-top: 32px; padding-bottom: 48px; }
+  [hidden] { display: none !important; }
+  .layout { display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(15, 23, 42, .06); }
+  .stack > * + * { margin-top: 24px; }
+  h2 { font-size: 18px; }
+  .intro { color: var(--muted); margin: 6px 0 0; max-width: 65ch; }
+  .step { display: flex; gap: 10px; align-items: baseline; margin: 24px 0 8px; font-weight: 600; }
+  .step:first-of-type { margin-top: 16px; }
+  .num { width: 22px; height: 22px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-size: 12px;
+         display: inline-grid; place-items: center; flex: none; border: 1px solid #99f6e4; }
+  .help { color: var(--faint); font-size: 13px; margin: 6px 0 0; }
+
+  .drop { width: 100%; min-height: 200px; border: 1px dashed var(--line-strong); border-radius: 8px; background: var(--page);
+          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 16px;
+          color: var(--muted); font: inherit; cursor: pointer; transition: border-color .15s, background-color .15s; position: relative; overflow: hidden; }
+  .drop:hover, .drop.over { border-color: var(--primary); background: var(--primary-soft); }
+  .drop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0f172a; }
+  .drop .swap { position: absolute; right: 8px; bottom: 8px; background: var(--surface); color: var(--text); font-size: 12px;
+                padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line); }
+  .drop svg { color: var(--faint); }
+  .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+
+  .btn { border-radius: 6px; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer; border: 1px solid transparent;
+         transition: background-color .15s, border-color .15s, color .15s; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-primary { background: var(--primary); color: #fff; width: 100%; justify-content: center; margin-top: 24px; }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--line-strong); }
+  .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+  .btn:disabled { opacity: .65; cursor: progress; }
+  button:focus-visible, input:focus-visible, summary:focus-visible { outline: none; box-shadow: var(--ring); }
+
+  .field { width: 100%; border: 1px solid var(--line-strong); border-radius: 6px; padding: 9px 11px; font: inherit; background: var(--surface); }
+  .field:focus { outline: none; border-color: var(--primary); box-shadow: var(--ring); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; border: 1px solid var(--line-strong); border-radius: 6px; padding: 6px; background: var(--surface); cursor: text; }
+  .tags:focus-within { border-color: var(--primary); box-shadow: var(--ring); }
+  .tag { display: inline-flex; align-items: center; gap: 4px; background: var(--page); border: 1px solid var(--line); border-radius: 6px;
+         padding: 3px 4px 3px 9px; font-size: 14px; }
+  .tag button { width: 22px; height: 22px; border: 0; border-radius: 4px; background: none; color: var(--faint); cursor: pointer;
+                display: grid; place-items: center; }
+  .tag button:hover { background: var(--line); color: var(--text); }
+  .tags input { flex: 1; min-width: 140px; border: 0; outline: 0; font: inherit; padding: 4px; background: none; }
+  details { margin-top: 16px; }
+  summary { cursor: pointer; color: var(--muted); font-weight: 600; font-size: 14px; }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 6px; }
+  .error { color: var(--bad); font-size: 14px; margin: 10px 0 0; min-height: 1.2em; }
+
+  .empty { color: var(--muted); text-align: center; padding: 64px 16px; }
+  .empty svg { color: var(--line-strong); margin-bottom: 8px; }
+  .loading { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 64px 16px; color: var(--muted); }
+  .spinner { width: 18px; height: 18px; border: 2px solid var(--line-strong); border-top-color: var(--primary); border-radius: 50%; animation: spin .8s linear infinite; }
+  .btn .spinner { border-color: rgba(255, 255, 255, .45); border-top-color: #fff; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .summary { padding: 16px; border: 1px solid #99f6e4; background: var(--primary-soft); border-radius: 8px; margin: 16px 0 24px; }
+  .summary strong { font-size: 20px; }
+  .summary p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .bars { display: grid; gap: 10px; }
+  .bar { display: grid; grid-template-columns: minmax(100px, 180px) 1fr 64px; gap: 12px; align-items: center; }
+  .bar .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .track { height: 10px; background: #eef2f6; border-radius: 4px; overflow: hidden; }
+  .fill { height: 100%; background: #94a3b8; border-radius: 4px; }
+  .bar.first .fill { background: var(--primary); }
+  .bar.first .name { font-weight: 600; }
+  .value { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+  .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 16px; }
+  .example { padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; overflow: hidden;
+             text-align: left; font: inherit; transition: border-color .15s, box-shadow .15s; }
+  .example:hover { border-color: var(--line-strong); box-shadow: 0 2px 8px rgba(15, 23, 42, .08); }
+  .example[aria-pressed="true"] { border-color: var(--primary); box-shadow: var(--ring); }
+  .example .pic { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #eef2f6; }
+  .example span { display: block; padding: 6px 8px; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .own { display: grid; grid-template-columns: 200px 1fr 1fr auto; gap: 12px; align-items: end; margin-top: 12px; }
+  .own .drop { min-height: 88px; }
+  .own label { margin-top: 0; }
+
+  .verdict { border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 24px; }
+  .verdict h3 { font-size: 17px; }
+  .verdict p { margin: 4px 0 12px; color: var(--muted); font-size: 14px; }
+  .status { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+  .icon { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; flex: none; color: #fff; }
+  .icon.ok { background: var(--good); } .icon.no { background: var(--bad); }
+  .views { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .view h3 { font-size: 16px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: baseline; }
+  .view h3 small { font-family: Inter, system-ui, sans-serif; font-weight: 400; font-size: 13px; color: var(--faint); }
+  .frame { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 1; background: #0f172a; }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .frame .split { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 2px dashed rgba(255, 255, 255, .85); }
+  .frame .side { position: absolute; top: 8px; background: rgba(15, 23, 42, .7); color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 4px; }
+  .frame .side.left { left: 8px; } .frame .side.right { right: 8px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--faint); font-weight: 600; font-size: 13px; }
+  td.answer { font-weight: 600; }
+  .verdict-cell { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  .verdict-cell.ok { color: var(--good); } .verdict-cell.no { color: var(--bad); }
+  .verdict-cell .icon { width: 18px; height: 18px; }
+  .detail { display: block; color: var(--faint); font-size: 12.5px; font-weight: 400; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  .explain { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .explain p { color: var(--muted); margin: 8px 0 0; max-width: 60ch; }
+  .formula { font-family: "Cascadia Mono", Consolas, monospace; background: var(--page); border: 1px solid var(--line); border-radius: 6px;
+             padding: 10px 12px; margin-top: 10px; font-size: 13.5px; }
+  .results td, .results th { padding: 8px 10px; }
+  .results td:not(:first-child), .results th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+  footer.container { color: var(--faint); font-size: 13px; padding-bottom: 32px; }
+
+  @media (max-width: 960px) {
+    .layout, .views, .explain, .own { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="titlebar">
+      <div>
+        <h1>CLIP ViT-B/32 demo</h1>
+        <p class="lede">Zero-shot classification and the left/right test from our final report.</p>
+      </div>
+    </div>
+    <nav role="tablist" aria-label="Demo sections">
+      <button role="tab" id="tab-classify" aria-controls="panel-classify" aria-selected="true">Zero-shot classification</button>
+      <button role="tab" id="tab-spatial" aria-controls="panel-spatial" aria-selected="false">Left or right?</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section id="panel-classify" role="tabpanel" aria-labelledby="tab-classify">
+    <div class="layout">
+      <div class="card">
+        <h2>Classify an image</h2>
+        <p class="intro">CLIP compares the image with one sentence per label and picks the closest.</p>
+
+        <div class="step"><span class="num">1</span>Choose an image</div>
+        <button class="drop" id="c-drop" type="button" aria-label="Choose an image to classify">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>
+          <span>Click to upload, or drop an image here</span>
+          <span class="help">JPG or PNG</span>
+        </button>
+        <input type="file" id="c-file" accept="image/*" hidden>
+        <div class="row"><button class="btn btn-secondary" id="c-example" type="button">Use an example photo</button></div>
+
+        <div class="step"><span class="num">2</span><label for="c-input" style="margin:0">Add the labels to compare</label></div>
+        <div class="tags" id="c-tags"><input id="c-input" placeholder="Type a label, press Enter" autocomplete="off"></div>
+        <p class="help">Press Enter or type a comma after each label. Backspace removes the last one.</p>
+
+        <details>
+          <summary>Prompt template</summary>
+          <label for="c-template">Sentence used for every label ({} is replaced by the label)</label>
+          <input class="field" id="c-template" value="a photo of a {}.">
+        </details>
+
+        <button class="btn btn-primary" id="c-run" type="button"><span class="num" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.6)">3</span>Classify image</button>
+        <p class="error" id="c-error" role="alert"></p>
+      </div>
+
+      <div class="card" id="c-result" aria-live="polite">
+        <div class="empty">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V6M17 17v-9"/></svg>
+          <p>Results appear here after you press Classify image.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-spatial" role="tabpanel" aria-labelledby="tab-spatial" hidden>
+    <div class="stack">
+      <div class="card">
+        <h2>Is object A to the left or to the right of object B?</h2>
+        <p class="intro">Pick a COCO photo. The demo also tests its mirror image, which swaps left and right, so a model that
+          understands the relation has to change its answer.</p>
+        <div class="gallery" id="s-gallery" aria-label="Example photos"></div>
+        <details>
+          <summary>Use your own photo instead</summary>
+          <div class="own">
+            <div>
+              <button class="drop" id="s-drop" type="button" aria-label="Choose your own photo"><span>Upload photo</span></button>
+              <input type="file" id="s-file" accept="image/*" hidden>
+            </div>
+            <div><label for="s-a">Object A</label><input class="field" id="s-a" placeholder="for example: cup"></div>
+            <div><label for="s-b">Object B</label><input class="field" id="s-b" placeholder="for example: laptop"></div>
+            <button class="btn btn-primary" id="s-run" type="button" style="margin:0;width:auto">Test photo</button>
+          </div>
+          <p class="error" id="s-error" role="alert"></p>
+        </details>
+      </div>
+
+      <div class="card" id="s-result" aria-live="polite">
+        <div class="empty">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16" stroke-dasharray="2 2"/></svg>
+          <p>Choose a photo above to see both methods side by side.</p>
+        </div>
+      </div>
+
+      <div class="card explain">
+        <div>
+          <h2>How the two methods work</h2>
+          <p><strong>Whole image.</strong> CLIP scores the full photo against two sentences, "an image of A to the left of B"
+            and "an image of A to the right of B", and takes the higher one.</p>
+          <p><strong>Region readout.</strong> The photo is cut into a left half and a right half. Each half is scored against
+            "a photo of A" and "a photo of B", and the scores are combined:</p>
+          <div class="formula">h = (A in left half - A in right half) - (B in left half - B in right half)</div>
+          <p>If h is positive, A is on the left. This only needs CLIP to recognise each object, not to understand the relation.</p>
+        </div>
+        <div>
+          <h2>Results on the full sets</h2>
+          <p>Share of images answered correctly, original and mirrored photos together. Guessing gives 50%.</p>
+          <table class="results">
+            <thead><tr><th scope="col">Image set</th><th scope="col">Whole image</th><th scope="col">Region readout</th></tr></thead>
+            <tbody>
+              <tr><td>COCO Set B (196 images)</td><td>51.5%</td><td>93.4%</td></tr>
+              <tr><td>Held-out Set C (200 images)</td><td>47.0%</td><td>89.0%</td></tr>
+            </tbody>
+          </table>
+          <p class="help">Source: final report, Table IV (whole image with center crop, region readout with native halves).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="container">Uploaded photos are processed locally and are not stored.</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const pct = (x) => (x * 100).toFixed(1) + '%';
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const state = { cImage: null, sImage: null, labels: ['laptop', 'book', 'desk lamp', 'cat', 'coffee mug'] };
+
+function el(tag, props, ...children) {
+  const node = document.createElement(tag);
+  Object.entries(props || {}).forEach(([k, v]) => {
+    if (k === 'class') node.className = v;
+    else if (k === 'style') node.style.cssText = v;
+    else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v);
+  });
+  children.flat().forEach((c) => { if (c != null) node.append(c.nodeType ? c : document.createTextNode(String(c))); });
+  return node;
+}
+
+function svg(path, size) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const s = document.createElementNS(ns, 'svg');
+  s.setAttribute('width', size || 14); s.setAttribute('height', size || 14); s.setAttribute('viewBox', '0 0 24 24');
+  s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '3');
+  s.setAttribute('aria-hidden', 'true');
+  const p = document.createElementNS(ns, 'path'); p.setAttribute('d', path); s.append(p);
+  return s;
+}
+const CHECK = 'M5 12l5 5 9-10', CROSS = 'M6 6l12 12M18 6L6 18';
+const mark = (ok) => el('span', { class: 'icon ' + (ok ? 'ok' : 'no') }, svg(ok ? CHECK : CROSS));
+
+function showTab(name) {
+  ['classify', 'spatial'].forEach((t) => {
+    $('tab-' + t).setAttribute('aria-selected', String(t === name));
+    $('panel-' + t).hidden = t !== name;
+  });
+  if (name === 'spatial') loadGallery();
+}
+$('tab-classify').onclick = () => { history.replaceState(null, '', '#classify'); showTab('classify'); };
+$('tab-spatial').onclick = () => { history.replaceState(null, '', '#spatial'); showTab('spatial'); };
+
+function setupDrop(drop, input, key) {
+  const show = (url) => {
+    state[key] = url;
+    drop.replaceChildren(el('img', { src: url, alt: 'Selected photo' }), el('span', { class: 'swap' }, 'Change'));
+  };
+  const read = (file) => {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) return;
+    const r = new FileReader(); r.onload = () => show(r.result); r.readAsDataURL(file);
+  };
+  drop.onclick = () => input.click();
+  input.onchange = () => read(input.files[0]);
+  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over'); };
+  drop.ondragleave = () => drop.classList.remove('over');
+  drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); read(e.dataTransfer.files[0]); };
+  return show;
+}
+const showC = setupDrop($('c-drop'), $('c-file'), 'cImage');
+setupDrop($('s-drop'), $('s-file'), 'sImage');
+
+function renderTags() {
+  const box = $('c-tags'), input = $('c-input');
+  box.querySelectorAll('.tag').forEach((t) => t.remove());
+  state.labels.forEach((label, i) => {
+    box.insertBefore(el('span', { class: 'tag' }, label,
+      el('button', { type: 'button', 'aria-label': 'Remove ' + label, onclick: () => { state.labels.splice(i, 1); renderTags(); input.focus(); } },
+        svg(CROSS, 12))), input);
+  });
+}
+function addLabels(text) {
+  text.split(',').map((s) => s.trim()).filter(Boolean).forEach((s) => { if (!state.labels.includes(s)) state.labels.push(s); });
+  renderTags();
+}
+$('c-input').addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ',') && e.target.value.trim()) { e.preventDefault(); addLabels(e.target.value); e.target.value = ''; }
+  else if (e.key === 'Backspace' && !e.target.value && state.labels.length) { state.labels.pop(); renderTags(); }
+});
+$('c-tags').onclick = (e) => { if (e.target === $('c-tags')) $('c-input').focus(); };
+renderTags();
+
+async function call(path, body) {
+  const res = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const data = await res.json();
+  if (!res.ok || data.error) throw new Error(data.error || 'Something went wrong. Please try again.');
+  return data;
+}
+
+async function busy(button, task, errorBox) {
+  const old = Array.from(button.childNodes);
+  button.disabled = true; errorBox.textContent = '';
+  button.replaceChildren(reduced ? '' : el('span', { class: 'spinner' }), 'Working...');
+  try { await task(); } catch (e) { errorBox.textContent = e.message; } finally { button.disabled = false; button.replaceChildren(...old); }
+}
+
+function loading(box, text) {
+  box.replaceChildren(el('div', { class: 'loading' }, reduced ? null : el('span', { class: 'spinner' }), text));
+}
+
+$('c-example').onclick = () => busy($('c-example'), async () => showC((await call('/api/thumb/0?full=1')).image), $('c-error'));
+
+$('c-run').onclick = () => busy($('c-run'), async () => {
+  if (!state.cImage) throw new Error('Please choose an image first (step 1).');
+  if ($('c-input').value.trim()) { addLabels($('c-input').value); $('c-input').value = ''; }
+  if (!state.labels.length) throw new Error('Please add at least one label (step 2).');
+  if (!$('c-template').value.includes('{}')) throw new Error('The prompt template needs {} where the label goes.');
+  loading($('c-result'), 'Scoring ' + state.labels.length + ' labels...');
+  const data = await call('/api/classify', { image: state.cImage, labels: state.labels, template: $('c-template').value });
+  const rows = data.results, top = rows[0];
+  $('c-result').replaceChildren(
+    el('h2', null, 'Result'),
+    el('div', { class: 'summary' }, el('strong', null, 'Most likely: ' + top.label + ' (' + pct(top.probability) + ')'),
+      el('p', null, 'Sentence used: "' + top.prompt + '"')),
+    el('div', { class: 'bars' }, rows.map((r, i) => el('div', { class: 'bar' + (i === 0 ? ' first' : ''), title: r.prompt + ', cosine ' + r.cosine.toFixed(3) },
+      el('span', { class: 'name' }, r.label),
+      el('div', { class: 'track' }, el('div', { class: 'fill', style: 'width:' + (r.probability * 100).toFixed(2) + '%' })),
+      el('span', { class: 'value' }, pct(r.probability))))),
+    el('p', { class: 'help', style: 'margin-top:16px' },
+      'Probabilities are relative to the labels you entered and always add up to 100%. A label that is not in the list can never win.'));
+}, $('c-error'));
+
+let galleryLoaded = false;
+async function loadGallery() {
+  if (galleryLoaded) return;
+  galleryLoaded = true;
+  let items;
+  try { items = (await call('/api/examples')).slice(0, 12); }
+  catch (e) { galleryLoaded = false; $('s-gallery').replaceChildren(el('p', { class: 'error' }, e.message)); return; }
+  const buttons = items.map((x) => el('button', { class: 'example', type: 'button', 'aria-pressed': 'false',
+      'aria-label': x.a + ' and ' + x.b, onclick: (e) => selectExample(e.currentTarget, x.index) },
+    el('div', { class: 'pic', id: 'pic-' + x.index }), el('span', null, x.a + ' / ' + x.b)));
+  $('s-gallery').replaceChildren(...buttons);
+  const wanted = /^#spatial-(\d+)$/.exec(location.hash);
+  if (wanted && buttons[+wanted[1]]) selectExample(buttons[+wanted[1]], items[+wanted[1]].index);
+  for (const x of items) {
+    try {
+      const d = await call('/api/thumb/' + x.index);
+      $('pic-' + x.index).replaceWith(el('img', { class: 'pic', src: d.image, alt: '' }));
+    } catch (e) { }
+  }
+}
+
+function selectExample(button, index) {
+  document.querySelectorAll('.example').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+  loading($('s-result'), 'Scoring the photo and its mirror image...');
+  call('/api/spatial', { example: index }).then(renderSpatial)
+    .catch((e) => $('s-result').replaceChildren(el('p', { class: 'error' }, e.message)));
+}
+
+function verdictCell(answer, truth) {
+  if (!truth) return el('span', null, 'not labelled');
+  const ok = answer === truth;
+  return el('span', { class: 'verdict-cell ' + (ok ? 'ok' : 'no') }, mark(ok), ok ? 'Correct' : 'Wrong');
+}
+
+function renderSpatial(r) {
+  const statusLine = (name, flips) => el('div', { class: 'status' }, mark(flips),
+    el('span', null, el('strong', null, name + ': '), flips ? 'changes its answer for the mirror image' : 'gives the same answer for both photos'));
+  const views = r.views.map((v) => {
+    const s = v.region_scores;
+    return el('div', { class: 'view' },
+      el('h3', null, v.view === 'original' ? 'Original photo' : 'Mirror image',
+        v.truth ? el('small', null, 'Correct answer: ' + v.truth) : null),
+      el('div', { class: 'frame' }, el('img', { src: v.image, alt: (v.view === 'original' ? 'Original' : 'Mirrored') + ' photo of ' + r.object_a + ' and ' + r.object_b }),
+        el('span', { class: 'split' }), el('span', { class: 'side left' }, 'Left half'), el('span', { class: 'side right' }, 'Right half')),
+      el('table', null,
+        el('thead', null, el('tr', null, el('th', { scope: 'col' }, 'Method'), el('th', { scope: 'col' }, 'Answer'), el('th', { scope: 'col' }, 'Result'))),
+        el('tbody', null,
+          el('tr', null, el('td', null, 'Whole image', el('span', { class: 'detail' }, 'left ' + pct(v.whole_probabilities[0]) + ', right ' + pct(v.whole_probabilities[1]))),
+            el('td', { class: 'answer' }, v.whole_answer), el('td', null, verdictCell(v.whole_answer, v.truth))),
+          el('tr', null, el('td', null, 'Region readout', el('span', { class: 'detail' }, 'h = ' + v.h.toFixed(4))),
+            el('td', { class: 'answer' }, v.region_answer), el('td', null, verdictCell(v.region_answer, v.truth))))),
+      el('p', { class: 'help' }, 'Half scores, A (' + r.object_a + '): left ' + s.left_a.toFixed(3) + ', right ' + s.right_a.toFixed(3) +
+        '. B (' + r.object_b + '): left ' + s.left_b.toFixed(3) + ', right ' + s.right_b.toFixed(3) + '.'));
+  });
+  $('s-result').replaceChildren(
+    el('div', { class: 'verdict' },
+      el('h3', null, 'Is the ' + r.object_a + ' to the left or to the right of the ' + r.object_b + '?'),
+      el('p', null, (r.source_image_id ? 'COCO photo ' + r.source_image_id + '. ' : '') + 'The mirror image swaps left and right, so the answer should change.'),
+      statusLine('Whole image', r.whole_flips), statusLine('Region readout', r.region_flips)),
+    el('div', { class: 'views' }, views));
+}
+
+if (location.hash.startsWith('#spatial')) showTab('spatial');
+
+$('s-run').onclick = () => busy($('s-run'), async () => {
+  if (!state.sImage) throw new Error('Please upload a photo first.');
+  if (!$('s-a').value.trim() || !$('s-b').value.trim()) throw new Error('Please name both objects.');
+  document.querySelectorAll('.example').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+  loading($('s-result'), 'Scoring the photo and its mirror image...');
+  renderSpatial(await call('/api/spatial', { image: state.sImage, a: $('s-a').value.trim(), b: $('s-b').value.trim() }));
+}, $('s-error'));
+</script>
+</body>
+</html>

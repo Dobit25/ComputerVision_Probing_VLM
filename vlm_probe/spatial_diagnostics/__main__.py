@@ -1,4 +1,4 @@
-"""CLI entry point for P2 spatial mechanism diagnostics and zero-shot mitigation."""
+"""Command line entry point for spatial diagnostics and region scoring."""
 
 import argparse
 import json
@@ -9,7 +9,7 @@ from .quadrant_mitigation import evaluate_geometric_upper_bound, run_live_mitiga
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Spatial failure mechanism & mitigation suite (P2.1-P2.3).")
+    parser = argparse.ArgumentParser(description="Spatial failure mechanism & mitigation suite.")
     sub = parser.add_subparsers(dest="action", required=True)
 
     p_mech = sub.add_parser("mechanism", help="Decompose Prior Bias (B) vs Spatial Signal (Delta) on frozen runs.")
@@ -37,4 +37,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

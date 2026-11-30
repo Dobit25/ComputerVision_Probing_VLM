@@ -10,7 +10,6 @@ def main():
     parser.add_argument("--batch-size", type=int)
     parser.add_argument("--device", choices=["cuda", "cpu"])
     args = parser.parse_args()
-    # Defer ML imports so --help is fast and all caches can be scoped to the repo.
     from .evaluate import run
     run(Path(__file__).resolve().parents[1], args)
 

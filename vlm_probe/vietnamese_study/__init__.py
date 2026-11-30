@@ -1,4 +1,4 @@
-"""Cross-lingual Vietnamese prompting and BPE tokenization diagnostics (P4.1-P4.4)."""
+"""Vietnamese prompting and BPE tokenization diagnostics."""
 
 from .lexicon import (
     CIFAR100_VI_LEXICON,
@@ -17,4 +17,3 @@ __all__ = [
     "build_probing_multilingual_captions",
     "analyze_bpe_tokenization",
 ]
-

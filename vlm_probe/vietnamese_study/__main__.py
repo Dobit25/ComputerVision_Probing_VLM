@@ -1,4 +1,4 @@
-"""CLI entry point for P4 Cross-Lingual Vietnamese & BPE Tokenization Study."""
+"""Command line entry point for the Vietnamese study."""
 
 import argparse
 import json
@@ -8,7 +8,7 @@ from .runner import run_cifar100_vietnamese_study
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Vietnamese Cross-Lingual & BPE Study (P4.1-P4.4).")
+    parser = argparse.ArgumentParser(description="Vietnamese Cross-Lingual & BPE Study.")
     sub = parser.add_subparsers(dest="action", required=True)
 
     p_bpe = sub.add_parser(
@@ -40,4 +40,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

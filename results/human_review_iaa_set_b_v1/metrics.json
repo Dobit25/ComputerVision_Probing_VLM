@@ -285,7 +285,7 @@
       "binomial_p_greater_0_5": 0.3068672338150695,
       "two_way_accuracy_percent": 51.53061224489796,
       "both_images_correct_percent": 4.081632653061225,
-      "mean_gap": 2.5616616618876554e-05,
+      "mean_gap": 2.562741235810883e-05,
       "exact_ties": 0,
       "near_ties": 0
     }
